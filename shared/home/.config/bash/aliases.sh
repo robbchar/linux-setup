@@ -12,7 +12,7 @@ alias -- -='cd -'              # back to the previous directory
 alias mv='mv -v'
 alias cp='cp -v'
 
-# Ubuntu installs these under different names to avoid clashes.
+# Debian and Ubuntu install these under different names to avoid clashes.
 command -v batcat >/dev/null && ! command -v bat >/dev/null && alias bat='batcat'
 command -v fdfind >/dev/null && ! command -v fd  >/dev/null && alias fd='fdfind'
 
@@ -39,4 +39,3 @@ alias main='git checkout "$(git branch --format "%(refname:short)" --sort=-commi
 alias cpv='rsync -ah --info=progress2'
 
 alias reload='exec bash'       # pick up shell config changes
-alias swayreload='swaymsg reload'

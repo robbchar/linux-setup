@@ -1,5 +1,6 @@
 # Loaded by one line in ~/.bashrc (added by install.sh, marked "# linux-setup").
-# Ubuntu's own ~/.bashrc runs first; this layers our setup on top.
+# The distro's own ~/.bashrc runs first (on Omarchy, its rc chain); this layers
+# our setup on top.
 # shellcheck shell=bash
 
 [[ $- == *i* ]] || return 0   # interactive shells only

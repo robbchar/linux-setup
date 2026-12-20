@@ -6,12 +6,16 @@ case ":$PATH:" in
   *) export PATH="$HOME/.local/bin:$PATH" ;;
 esac
 
-if command -v code >/dev/null; then
-  export EDITOR="code --wait"
-else
-  export EDITOR=nano
+# Only when nothing set EDITOR already. On Omarchy its rc sets it to a launcher
+# that follows `omarchy default editor`, so pick the editor there.
+if [[ -z "${EDITOR:-}" ]]; then
+  if command -v code >/dev/null; then
+    export EDITOR="code --wait"
+  else
+    export EDITOR=nano
+  fi
 fi
-export VISUAL="$EDITOR"
+export VISUAL="${VISUAL:-$EDITOR}"
 
 # History: effectively unlimited (as on Windows), deduplicated, and shared
 # across terminals as you go.
