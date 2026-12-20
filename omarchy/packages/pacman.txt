@@ -1,0 +1,8 @@
+# Arch packages beyond what Omarchy installs, one per line. Comments (#) and
+# blank lines are ignored. Installed by omarchy/steps/10-packages.sh.
+
+tree                     # directory trees
+pv                       # progress bar for pipes: pv big.file > dest
+progress                 # `progress -m` shows % for cp/mv/dd already running
+shellcheck               # lints this repo's scripts
+corepack                 # provides yarn (latest); Node 25+ no longer bundles it

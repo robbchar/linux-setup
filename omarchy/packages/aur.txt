@@ -1,0 +1,5 @@
+# AUR packages, one per line, built and installed with yay by
+# omarchy/steps/10-packages.sh. AUR build scripts are user-submitted: read one
+# (its page on aur.archlinux.org, or `yay -G <pkg>`) before adding it here.
+
+tidal-hifi-bin           # unofficial TIDAL client with High/Max quality
