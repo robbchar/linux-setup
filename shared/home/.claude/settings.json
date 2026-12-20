@@ -120,10 +120,22 @@
     ],
     "defaultMode": "auto",
     "additionalDirectories": [
-      "~/projects/"
+      "~/Projects/"
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/home/robbchar/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "SubagentStop": [
       {
         "hooks": [

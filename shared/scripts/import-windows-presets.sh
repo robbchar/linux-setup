@@ -2,7 +2,7 @@
 # Copy Claude Desktop's Code-tab session presets from Windows to Linux.
 #
 # Each Windows preset whose folder C:\Users\Admin\Projects\<name> exists here
-# as ~/projects/<name> is added with the same name, model and effort. Presets
+# as ~/Projects/<name> is added with the same name, model and effort. Presets
 # already present (by name) are left alone; nothing is removed.
 #
 # The app rewrites this file while it runs, so quit Claude Desktop first
@@ -34,7 +34,7 @@ if [[ "$DRY_RUN" != 1 ]] && pgrep -x claude-desktop >/dev/null; then
 fi
 
 log "importing presets from $src"
-python3 - "$src" "$dest" "$HOME/projects" "$DRY_RUN" <<'EOF'
+python3 - "$src" "$dest" "$HOME/Projects" "$DRY_RUN" <<'EOF'
 import json, os, shutil, sys, time
 
 src, dest, projects, dry = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == "1"

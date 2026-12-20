@@ -11,7 +11,7 @@
 #   Mount the drive first: udisksctl mount -b /dev/nvme0n1p3 -t ntfs -o ro
 #
 # Memories are keyed by project path. Windows C:\Users\Admin\Projects\<name>
-# maps to ~/projects/<name>. Existing files are never overwritten.
+# maps to ~/Projects/<name>. Existing files are never overwritten.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -65,14 +65,14 @@ for mem in "$src"/projects/*/memory; do
     warn "no Windows project folder matches $wkey; skipped"
     continue
   fi
-  dest="$HOME/.claude/projects/$(project_key "$HOME/projects/$name")/memory"
+  dest="$HOME/.claude/projects/$(project_key "$HOME/Projects/$name")/memory"
   new="$(rsync -a --ignore-existing --dry-run --out-format='%n' "$mem/" "$dest/" | grep -vc '/$' || true)"
   if [[ "$new" == 0 ]]; then
     skip "memories for $name already imported"
   else
     run mkdir -p "$dest"
     run rsync -a --ignore-existing --chmod=D755,F644 "$mem/" "$dest/"
-    ok "$new memory files for ~/projects/$name"
+    ok "$new memory files for ~/Projects/$name"
   fi
 done
 
