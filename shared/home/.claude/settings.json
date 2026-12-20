@@ -123,6 +123,9 @@
       "~/Projects/"
     ]
   },
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/Projects/ai-tools/claude/mods/seasonal-theme"
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -174,7 +177,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.claude/hooks/smart_approve.py"
+            "command": "python3 ~/.claude/hooks/smart_approver.py"
           },
           {
             "type": "command",
