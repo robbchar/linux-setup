@@ -26,6 +26,7 @@ The old Ubuntu + Sway version of this repo is at the `ubuntu-sway` tag.
 | ai-tools | Agents, review skills, the approval hook, the seasonal-theme mod, linked from my ai-tools repo | `shared/steps/40-ai-tools.sh` |
 | Mouse | Slower pointer (`sensitivity = -0.5`) | `omarchy/home/.config/hypr/input.lua` |
 | Bar clock | 12-hour with AM/PM | `omarchy/steps/60-settings.sh` |
+| Keys | Super+Tab / Super+Shift+Tab switch tabs in a tab group (next/previous workspace elsewhere) | `omarchy/home/.config/hypr/bindings.lua` |
 | Apps | VS Code, TIDAL Hi-Fi, Yarn (via corepack), tree, pv, progress, shellcheck | `omarchy/packages/`, `omarchy/steps/50-apps.sh` |
 
 Everything else is Omarchy's default: foot as the terminal, Chrome, Obsidian,
@@ -84,6 +85,9 @@ A few to start with:
 | Super+Ctrl+Tab | Back to the previous workspace |
 | Super+T | Float / tile the window |
 | Super+drag / Super+right-drag | Move / resize a window with the mouse |
+| Super+G | Turn the window into a tab group (press again to undo) |
+| Super+Alt+Arrow | Move this window into the tab group in that direction |
+| Super+Tab / Super+Shift+Tab | Next / previous tab in a group, otherwise next / previous workspace |
 | Super+Ctrl+V | Clipboard history |
 | Super+Escape | System menu (lock, log out, shut down) |
 

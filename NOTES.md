@@ -18,6 +18,10 @@ Add to this as you notice them while using it. These drive what gets built next.
   too fast) and the 12-hour bar clock. Dropped: click to focus (Omarchy
   focuses on mouse-over), the pinned Catppuccin theme (themes are picked in
   Omarchy now), and the slate blue background (backgrounds come with the theme).
+- **Super+Tab switches tabs in a tab group** (Super+G), and still goes to the
+  next workspace everywhere else; Super+Shift+Tab mirrors it. That replaces
+  Omarchy's plain next/previous workspace on those keys. Its own group keys
+  (Super+Alt+Tab, Super+Ctrl+Left/Right) still work too.
 - **foot as the terminal**, Omarchy's default, instead of kitty. That loses
   kitty's Ctrl+C copy-or-interrupt; copy and paste are Ctrl+Shift+C/V.
 - **Omarchy's starship.toml and EDITOR.** env.sh only sets EDITOR when
