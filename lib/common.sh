@@ -32,6 +32,46 @@ run() {
 
 have() { command -v "$1" >/dev/null 2>&1; }
 
+# True on Omarchy: the omarchy package and its CLI are installed.
+is_omarchy() { [[ -d /usr/share/omarchy ]] && have omarchy; }
+
+# link_path SRC DEST BACKUP_ROOT
+# Makes DEST a symlink to SRC (a file or a folder). Does nothing if it already is.
+# Anything else at DEST moves to BACKUP_ROOT first, under its path relative to ~.
+# Sets LINK_RESULT to "already" or "linked", for callers that count.
+LINK_RESULT=""
+link_path() {
+  local src="$1" dest="$2" backup_root="$3" rel
+  rel="${dest#"$HOME"/}"
+  if [[ -L "$dest" && "$(readlink -f "$dest")" == "$(readlink -f "$src")" ]]; then
+    LINK_RESULT=already
+    return 0
+  fi
+  if [[ -e "$dest" || -L "$dest" ]]; then
+    run mkdir -p "$(dirname "$backup_root/$rel")"
+    run mv "$dest" "$backup_root/$rel"
+    warn "moved existing ~/$rel to $backup_root/"
+  fi
+  run mkdir -p "$(dirname "$dest")"
+  run ln -s "$src" "$dest"
+  ok "linked ~/$rel"
+  LINK_RESULT=linked
+}
+
+# prune_links TARGET_ROOT MAXDEPTH DIR...
+# Removes broken symlinks under each DIR that point into TARGET_ROOT, such as
+# links left behind when a file moves or leaves the repo.
+prune_links() {
+  local root="$1" depth="$2" link
+  shift 2
+  while IFS= read -r -d '' link; do
+    [[ -e "$link" ]] && continue
+    [[ "$(readlink "$link")" == "$root"/* ]] || continue
+    run rm "$link"
+    ok "removed broken link ~/${link#"$HOME"/}"
+  done < <(find "$@" -maxdepth "$depth" -xdev -type l -print0 2>/dev/null)
+}
+
 # True when booted from the Ubuntu live USB rather than an installed system.
 # (Newer ISOs, or Ventoy, may not pass boot=casper, but the kernel still comes
 # from /casper/ and casper still mounts / as an overlay named /cow.)
