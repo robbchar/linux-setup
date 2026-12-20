@@ -12,8 +12,8 @@
 # Usage: bash scripts/import-windows-presets.sh [--dry-run] [WINDOWS_PROFILE]
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# shellcheck source=../lib/common.sh
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+# shellcheck source=../../lib/common.sh
 source "$REPO_DIR/lib/common.sh"
 
 [[ "${1:-}" == "--dry-run" || "${1:-}" == "-n" ]] && { DRY_RUN=1; shift; }
