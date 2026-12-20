@@ -27,6 +27,7 @@ The old Ubuntu + Sway version of this repo is at the `ubuntu-sway` tag.
 | Mouse | Slower pointer (`sensitivity = -0.5`) | `omarchy/home/.config/hypr/input.lua` |
 | Bar clock | 12-hour with AM/PM | `omarchy/steps/60-settings.sh` |
 | Keys | Super+Tab / Super+Shift+Tab switch tabs in a tab group (next/previous workspace elsewhere) | `omarchy/home/.config/hypr/bindings.lua` |
+| Login apps | Opens your apps on set monitors, workspaces and tiles at login | `omarchy/home/.config/hypr/autostart.lua` (list), `login-layout.lua` |
 | Apps | VS Code, TIDAL Hi-Fi, Yarn (via corepack), tree, pv, progress, shellcheck | `omarchy/packages/`, `omarchy/steps/50-apps.sh` |
 
 Everything else is Omarchy's default: foot as the terminal, Chrome, Obsidian,
