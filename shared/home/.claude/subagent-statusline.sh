@@ -7,11 +7,11 @@
 
 PYTHON=$(command -v python3 python 2>/dev/null | head -1)
 
-input=$(cat)
-
 # Emit one JSON line per task row to stdout.
 # The content string is rendered as-is (ANSI codes work).
-printf '%s' "$input" | "$PYTHON" - <<'PYEOF'
+# The program goes in with -c, so stdin stays free for the JSON Claude Code
+# sends. (Feeding it as a heredoc to `python -` would take over stdin.)
+program=$(cat <<'PYEOF'
 import sys, json, math, time
 
 ESC   = "\033"
@@ -108,5 +108,7 @@ for task in tasks:
 
     content = f"  {indicator} {type_tag}{BOLD}{display_name}{RESET}{ctx_str}{tok_str}{elapsed_str}"
     print(json.dumps({"id": task_id, "content": content}))
-
 PYEOF
+)
+
+exec "$PYTHON" -c "$program"
