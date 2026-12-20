@@ -72,28 +72,6 @@ prune_links() {
   done < <(find "$@" -maxdepth "$depth" -xdev -type l -print0 2>/dev/null)
 }
 
-# True when booted from the Ubuntu live USB rather than an installed system.
-# (Newer ISOs, or Ventoy, may not pass boot=casper, but the kernel still comes
-# from /casper/ and casper still mounts / as an overlay named /cow.)
-is_live_session() {
-  grep -qE 'boot=casper|/casper/' /proc/cmdline 2>/dev/null ||
-    [[ "$(findmnt -n -o SOURCE / 2>/dev/null)" == /cow ]]
-}
-
-# True if an apt package is installed.
-# (These capture output instead of piping into `grep -q`: grep -q exits on the
-# first match, the writer gets SIGPIPE, and under pipefail the check fails.)
-pkg_installed() { [[ "$(dpkg-query -W -f='${Status}' "$1" 2>/dev/null)" == *'install ok installed'* ]]; }
-
-# True if apt can install the package on this release (after `apt-get update`).
-pkg_available() { [[ "$(apt-cache policy "$1" 2>/dev/null)" =~ Candidate:\ [^\(] ]]; }
-
-# True if an apt source enables the universe component (deb822 .sources or one-line .list).
-universe_enabled() {
-  grep -rqsE '^[[:space:]]*(Components:|deb[[:space:]]).*[[:space:]]universe([[:space:]]|$)' \
-    /etc/apt/sources.list /etc/apt/sources.list.d/
-}
-
 # write_root_file DEST [MODE] < content
 # Writes stdin to a root-owned file, only if the content actually changed.
 write_root_file() {
