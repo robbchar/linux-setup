@@ -24,8 +24,11 @@ if [[ -z "$win" ]]; then
     [[ -d "$d" ]] && { win="$d"; break; }
   done
 fi
-src="$(ls "$win"/AppData/Local/Packages/Claude_*/LocalCache/Roaming/Claude/ccd-session-presets.json 2>/dev/null | head -1 || true)"
-[[ -f "$src" ]] || die "no Windows ccd-session-presets.json found; mount the drive or pass its Users/Admin path"
+src=""
+for f in "$win"/AppData/Local/Packages/Claude_*/LocalCache/Roaming/Claude/ccd-session-presets.json; do
+  [[ -f "$f" ]] && { src="$f"; break; }
+done
+[[ -n "$src" ]] || die "no Windows ccd-session-presets.json found; mount the drive or pass its Users/Admin path"
 dest="$HOME/.config/Claude/ccd-session-presets.json"
 [[ -f "$dest" ]] || die "$dest not found; open Claude Desktop once and sign in first"
 

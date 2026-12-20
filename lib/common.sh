@@ -40,6 +40,7 @@ is_omarchy() { [[ -d /usr/share/omarchy ]] && have omarchy; }
 # Anything else at DEST moves to BACKUP_ROOT first, under its path relative to ~.
 # Sets LINK_RESULT to "already" or "linked", for callers that count.
 LINK_RESULT=""
+# shellcheck disable=SC2034  # LINK_RESULT is read by the callers
 link_path() {
   local src="$1" dest="$2" backup_root="$3" rel
   rel="${dest#"$HOME"/}"

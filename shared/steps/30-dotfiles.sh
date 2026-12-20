@@ -24,7 +24,7 @@ for layer in ${LAYERS:-shared}; do
   while IFS= read -r -d '' src; do
     rel="${src#"$src_root"/}"
     if [[ -n "${owner[$rel]:-}" ]]; then
-      die "~/$rel is in both ${owner[$rel]}/home and $layer/home; keep it in one"
+      die "both ${owner[$rel]}/home and $layer/home have ~/$rel; keep it in one"
     fi
     owner[$rel]="$layer"
     srcs+=("$src")
@@ -32,12 +32,23 @@ for layer in ${LAYERS:-shared}; do
   done < <(find "$src_root" -type f -print0 | sort -z)
 done
 
-already=0
+already=0 hypr_linked=0
 for i in "${!srcs[@]}"; do
   link_path "${srcs[$i]}" "${dests[$i]}" "$backup_root"
-  [[ "$LINK_RESULT" == already ]] && already=$((already + 1))
+  if [[ "$LINK_RESULT" == already ]]; then
+    already=$((already + 1))
+  elif [[ "${dests[$i]}" == "$HOME/.config/hypr/"* ]]; then
+    hypr_linked=1
+  fi
 done
 [[ $already -gt 0 ]] && skip "$already files already linked"
+
+# Hyprland reloads when a config file changes, but not when the file is
+# swapped for a symlink, so reload once after linking a new one.
+if [[ $hypr_linked == 1 ]] && have hyprctl && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+  run hyprctl --quiet reload
+  ok "reloaded Hyprland to pick up the new config"
+fi
 
 # Links into the repo whose file has since moved or gone.
 prune_links "$REPO_DIR" 1 "$HOME"
