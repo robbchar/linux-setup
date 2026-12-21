@@ -10,6 +10,10 @@ his full setup. The goal is to iterate on the setup through real use, then
 reproduce it on a real install with one command. Read `README.md` for layout
 and `NOTES.md` for decisions, the wishlist and open questions.
 
+Omarchy (Arch + Hyprland) is now the installed Linux, on the second disk,
+dual-booting with Windows. This repo's steps target Ubuntu + Sway (apt, Sway
+configs) and don't apply there.
+
 ## Who you're working with
 
 - Experienced developer (25+ years, frontend-heavy: JS/TS/React). Skip basics,
@@ -17,7 +21,8 @@ and `NOTES.md` for decisions, the wishlist and open questions.
 - New to tiling window managers. Wants a keyboard-driven setup but learns keys
   gradually, and the mouse should always keep working. Discoverability matters:
   the Super+/ key list is a core feature, not decoration.
-- Picked Sway over Hyprland/Omarchy for Ubuntu stability. Hyprland may come later.
+- Picked Sway over Hyprland/Omarchy at first, for Ubuntu stability, then moved
+  to Omarchy on the installed system.
 
 ## Hardware
 
