@@ -8,13 +8,21 @@ Add to this as you notice them while using it. These drive what gets built next.
 
 ## Decisions
 
+- **Omarchy is the installed Linux now.** Omarchy (Arch + Hyprland) is on the
+  second disk, dual-booting with Windows on the first. This repo's steps
+  target Ubuntu + Sway (apt, Sway configs), so they don't apply there.
+- **Obsidian vaults stay on the Windows drive.** Omarchy opens them in place
+  from `/mnt/windows` (ntfs-3g, read-write, fstab automount), so nothing gets
+  copied. This needs Windows Fast Startup off: if it comes back, ntfs-3g
+  mounts read-only and saves fail.
 - **Ubuntu LTS as the base.** Officially supported by the Claude desktop app,
   biggest community, and the UI gets customized anyway, so a distro's own look
   matters little. (Tried Mint: felt like a lesser Windows. Pop worked but added
   nothing over Ubuntu once the desktop is replaced.)
 - **Sway, not Hyprland (for now).** Sway is stable and in Ubuntu's own repos.
   Hyprland, which Omarchy uses, is better on NVIDIA but awkward to keep updated
-  on Ubuntu. Revisit if NVIDIA + Sway causes real problems.
+  on Ubuntu. Revisit if NVIDIA + Sway causes real problems. (Superseded on
+  the installed system by Omarchy, above.)
 - **bash + Starship.** Ubuntu's bash is already a current 5.x release, so
   there's nothing to build.
 - **Git config lives in `home/.config/git/`**, carried over from the Windows
