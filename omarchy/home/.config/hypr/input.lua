@@ -8,6 +8,6 @@ hl.config({
   input = {
     -- Slower pointer. Runs from -1 (slowest) to 1 (fastest); 0 is libinput's
     -- default, which felt far too fast.
-    sensitivity = -0.5,
+    sensitivity = -0.3,
   },
 })
