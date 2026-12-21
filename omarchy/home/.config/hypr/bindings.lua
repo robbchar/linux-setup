@@ -27,3 +27,6 @@ end
 -- Replaces Omarchy's "Next workspace" / "Previous workspace" (kept outside groups).
 o.rebind("SUPER + TAB", "Next tab in a group, or next workspace", o.linux_setup.tab_or_workspace(1))
 o.rebind("SUPER + SHIFT + TAB", "Previous tab in a group, or previous workspace", o.linux_setup.tab_or_workspace(-1))
+
+-- Drops Omarchy's Super+Shift+M ("Music", which opens Spotify); Spotify isn't used.
+hl.unbind("SUPER + SHIFT + M")

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step: apps — VS Code, and Yarn through corepack
+# Step: apps — VS Code, Yarn through corepack, no Spotify web app
 set -euo pipefail
 # shellcheck source=../../lib/common.sh
 source "$REPO_DIR/lib/common.sh"
@@ -31,4 +31,13 @@ elif have corepack || [[ "$DRY_RUN" == 1 ]]; then
   ok "enabled yarn through corepack"
 else
   warn "corepack isn't installed (it's in omarchy/packages/pacman.txt); run: bash install.sh --only packages,apps"
+fi
+
+# --- Spotify: one of Omarchy's default web apps, not used here. (Its
+# Super+Shift+M binding is dropped in hypr/bindings.lua.)
+if [[ -f "$HOME/.local/share/applications/Spotify.desktop" ]]; then
+  run omarchy webapp remove Spotify
+  ok "removed the Spotify web app"
+else
+  skip "no Spotify web app"
 fi
