@@ -151,6 +151,10 @@ local function on_window(window)
 
   -- Let the open finish before moving focus or the window again.
   hl.timer(function()
+    if done.group then
+      -- An app that splits it later joins as a tab (group:auto_group).
+      hl.dispatch(hl.dsp.group.toggle({ window = "address:" .. window.address }))
+    end
     if done.console then
       -- Moving a window onto the Quake console, as Super+Shift+` does, keeps
       -- Omarchy from also seeding the new console with its agent picker.
@@ -187,6 +191,7 @@ local function plan(layout, state)
           class = app.class,
           run = app.run,
           split = app.split,
+          group = app.group,
           console = app.console,
           monitor = group.monitor,
           workspace = group.workspace,
@@ -207,7 +212,7 @@ local function plan(layout, state)
 end
 
 -- layout: a list of { monitor = <part of its description>, workspace = <1-10>,
--- apps = { { id, class, run, split?, console? }, ... } }, opened in order.
+-- apps = { { id, class, run, split?, group?, console? }, ... } }, opened in order.
 local function open_layout(layout, state)
   steps, opened = plan(layout, state)
   launch_next()

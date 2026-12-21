@@ -13,25 +13,32 @@
 --   split      the app whose tile this one splits; a tall tile splits top and
 --              bottom, a wide one left and right, and the new app goes below
 --              or to the right. Without it, the new app splits the last one.
+--   group      true to make it a tab group (Super+G) once it opens; the next
+--              app that splits it opens as a tab in the group instead
 --   console    true to move it to the Quake console (Super+`) once it opens
 
 local layout = {
   {
-    monitor = "S34J55x", -- left, portrait: Discord on top, TimeKeeper and Slack below
+    -- Left, portrait: Linear, Slack, TimeKeeper, Discord in four equal rows.
+    -- Each split halves a tile, so the bottom half is split off first.
+    monitor = "S34J55x",
     workspace = 1,
     apps = {
-      { id = "discord", class = "chrome-discord.com__channels_@me-Default", run = o.launch_webapp("https://discord.com/channels/@me") },
-      { id = "timekeeper", class = "timekeeper", run = o.launch("timekeeper"), split = "discord" },
-      { id = "slack", class = "slack", run = o.launch("slack"), split = "timekeeper" },
+      { id = "linear", class = "chrome-linear.app__-Default", run = o.launch_webapp("https://linear.app") },
+      { id = "timekeeper", class = "timekeeper", run = o.launch("timekeeper"), split = "linear" },
+      { id = "slack", class = "slack", run = o.launch("slack"), split = "linear" },
+      { id = "discord", class = "chrome-discord.com__channels_@me-Default", run = o.launch_webapp("https://discord.com/channels/@me"), split = "timekeeper" },
     },
   },
   {
-    monitor = "C34J79x", -- right: side by side
+    -- Right: Chrome and Claude as tabs, Claude showing. The console opens
+    -- first so it doesn't join the group.
+    monitor = "C34J79x",
     workspace = 3,
     apps = {
-      { id = "claude", class = "com.anthropic.Claude", run = o.launch("claude-desktop") },
-      { id = "chrome", class = "google-chrome", run = o.launch("google-chrome-stable"), split = "claude" },
       { id = "console", class = "foot", run = o.launch("foot"), console = true },
+      { id = "chrome", class = "google-chrome", run = o.launch("google-chrome-stable"), group = true },
+      { id = "claude", class = "com.anthropic.Claude", run = o.launch("claude-desktop"), split = "chrome" },
     },
   },
 }

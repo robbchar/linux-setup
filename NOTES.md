@@ -19,15 +19,19 @@ Add to this as you notice them while using it. These drive what gets built next.
   focuses on mouse-over), the pinned Catppuccin theme (themes are picked in
   Omarchy now), and the slate blue background (backgrounds come with the theme).
 - **Login opens a fixed set of apps in fixed tiles**, like a PowerToys
-  workspace: Discord, TimeKeeper and Slack in rows on the left monitor's
-  workspace 1, Claude and Chrome side by side on the right's workspace 3, and
-  a foot terminal in the Quake console. Hyprland has no session restore. The
-  list is in `hypr/autostart.lua`, edited by hand rather than saved from
-  what's open, and only the login launch is placed; apps opened later open
-  wherever you are. Apps start one at a time, each after the window it should
-  split is focused, because a window opened in the background splits whatever
-  is under the mouse. `window.class` fires before a window is shown, so only a
-  mapped window finishes a step.
+  workspace: Linear, Slack, TimeKeeper and Discord in four equal rows on the
+  left monitor's workspace 1, Chrome and Claude as tabs in one group on the
+  right's workspace 3, and a foot terminal in the Quake console. Hyprland has
+  no session restore. The list is in `hypr/autostart.lua`, edited by hand
+  rather than saved from what's open, and only the login launch is placed;
+  apps opened later open wherever you are. Apps start one at a time, each
+  after the window it should split is focused, because a window opened in the
+  background splits whatever is under the mouse. `window.class` fires before a
+  window is shown, so only a mapped window finishes a step. Each split halves
+  a tile, so equal rows come from the split order, not from resizing. A tab
+  group is made by turning the first app's window into a group once it opens;
+  the next app opens with it focused and joins (`group:auto_group`), so the
+  console opens before the group rather than after it.
 - **The login layout survives reloads.** Its first version never got past the
   first app at a real login (2026-12-20 to 12-21), though it worked when run
   from `hyprctl`. A reload starts a fresh Lua state, dropping the pending timer
