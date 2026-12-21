@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step: apps — VS Code, Yarn through corepack, no Spotify web app
+# Step: apps — VS Code, Yarn through corepack, Linear web app, no Spotify web app
 set -euo pipefail
 # shellcheck source=../../lib/common.sh
 source "$REPO_DIR/lib/common.sh"
@@ -40,4 +40,13 @@ if [[ -f "$HOME/.local/share/applications/Spotify.desktop" ]]; then
   ok "removed the Spotify web app"
 else
   skip "no Spotify web app"
+fi
+
+# --- Linear: a web app, opened at login by hypr/autostart.lua. An empty icon
+# argument makes Omarchy fetch the site's own icon.
+if [[ -f "$HOME/.local/share/applications/Linear.desktop" ]]; then
+  skip "Linear web app already installed"
+else
+  run omarchy webapp install Linear https://linear.app ""
+  ok "installed the Linear web app"
 fi

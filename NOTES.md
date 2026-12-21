@@ -73,8 +73,8 @@ Add to this as you notice them while using it. These drive what gets built next.
 - **Cloud CLIs from Arch's repo:** `aws-cli-v2` and `google-cloud-cli`, for
   infrastructure.
 - **Apps:** VS Code through Omarchy's curated installer; TIDAL Hi-Fi from the
-  AUR (`tidal-hifi-bin`, for High/Max quality); Discord as Omarchy's web app.
-  No Flatpak.
+  AUR (`tidal-hifi-bin`, for High/Max quality); Discord as Omarchy's web app,
+  and Linear as one the apps step installs. No Flatpak.
 - **Settings in files Omarchy manages are changed with its commands**
   (`omarchy bar set ...`), not by owning the whole file.
 - **Git config lives in `shared/home/.config/git/`**, carried over from the
