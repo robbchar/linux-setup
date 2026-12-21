@@ -1,6 +1,7 @@
 -- Apps that open at login, each on its own monitor and workspace, in the same
--- tiles every time (login-layout.lua does the placing). Only the login launch
--- is placed: apps you open later open wherever you are.
+-- tiles every time (login-layout.lua does the placing, and picks up again if
+-- Hyprland reloads partway). Only the login launch is placed: apps you open
+-- later open wherever you are.
 --
 -- Each group is one workspace:
 --   monitor    part of the monitor's description (hyprctl monitors | grep description)
@@ -16,12 +17,11 @@
 
 local layout = {
   {
-    monitor = "S34J55x", -- left, portrait: four equal rows
+    monitor = "S34J55x", -- left, portrait: Discord on top, TimeKeeper and Slack below
     workspace = 1,
     apps = {
-      { id = "spotify", class = "chrome-open.spotify.com__-Default", run = o.launch_webapp("https://open.spotify.com/") },
-      { id = "timekeeper", class = "timekeeper", run = o.launch("timekeeper"), split = "spotify" },
-      { id = "discord", class = "chrome-discord.com__channels_@me-Default", run = o.launch_webapp("https://discord.com/channels/@me"), split = "spotify" },
+      { id = "discord", class = "chrome-discord.com__channels_@me-Default", run = o.launch_webapp("https://discord.com/channels/@me") },
+      { id = "timekeeper", class = "timekeeper", run = o.launch("timekeeper"), split = "discord" },
       { id = "slack", class = "slack", run = o.launch("slack"), split = "timekeeper" },
     },
   },
@@ -36,8 +36,17 @@ local layout = {
   },
 }
 
-local open_layout = require("hypr.login-layout")
+local login_layout = require("hypr.login-layout")
 
 hl.on("hyprland.start", function()
-  open_layout(layout)
+  login_layout.start(layout)
 end)
+
+-- Every config load, so a reload during login carries on where it stopped.
+login_layout.resume(layout)
+
+-- Logs what a resume would launch now, without launching anything:
+--   hyprctl dispatch 'function() o.linux_setup.login_layout_pending() end'
+o.linux_setup.login_layout_pending = function()
+  login_layout.pending(layout)
+end

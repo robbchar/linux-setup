@@ -19,15 +19,26 @@ Add to this as you notice them while using it. These drive what gets built next.
   focuses on mouse-over), the pinned Catppuccin theme (themes are picked in
   Omarchy now), and the slate blue background (backgrounds come with the theme).
 - **Login opens a fixed set of apps in fixed tiles**, like a PowerToys
-  workspace: Spotify, Discord, TimeKeeper and Slack in four rows on the left
-  monitor's workspace 1, Claude and Chrome side by side on the right's
-  workspace 3, and a foot terminal in the Quake console. Hyprland has no
-  session restore. The list is in `hypr/autostart.lua`, edited by hand rather
-  than saved from what's open, and only the login launch is placed; apps
-  opened later open wherever you are. Apps start one at a time, each after the
-  window it should split is focused, because a window opened in the
-  background splits whatever is under the mouse. `window.class` fires before
-  a window is shown, so only a mapped window finishes a step.
+  workspace: Discord, TimeKeeper and Slack in rows on the left monitor's
+  workspace 1, Claude and Chrome side by side on the right's workspace 3, and
+  a foot terminal in the Quake console. Hyprland has no session restore. The
+  list is in `hypr/autostart.lua`, edited by hand rather than saved from
+  what's open, and only the login launch is placed; apps opened later open
+  wherever you are. Apps start one at a time, each after the window it should
+  split is focused, because a window opened in the background splits whatever
+  is under the mouse. `window.class` fires before a window is shown, so only a
+  mapped window finishes a step.
+- **The login layout survives reloads.** Its first version never got past the
+  first app at a real login (2026-12-20 to 12-21), though it worked when run
+  from `hyprctl`. A reload starts a fresh Lua state, dropping the pending timer
+  and window watch, and Omarchy's monitor watcher reloads at login when a
+  monitor wakes without a mode: the likely cause, unconfirmed until a login
+  logs a resume. Login now writes a marker in the Hyprland
+  instance's runtime folder, and every config load that finds it carries on
+  with the apps that have no window yet, waiting for (not relaunching) one
+  launched just before the reload. Steps are logged to the journal
+  (`journalctl --user -b -t linux-setup-login-layout`).
+- **No Spotify.** Its Omarchy web app and Super+Shift+M binding are removed.
 - **Super+Tab switches tabs in a tab group** (Super+G), and still goes to the
   next workspace everywhere else; Super+Shift+Tab mirrors it. That replaces
   Omarchy's plain next/previous workspace on those keys. Its own group keys
