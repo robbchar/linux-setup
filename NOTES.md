@@ -19,6 +19,10 @@ Add to this as you notice them while using it. These drive what gets built next.
   click to focus (Omarchy focuses on mouse-over), the pinned Catppuccin theme
   (themes are picked in Omarchy now), and the slate blue background
   (backgrounds come with the theme).
+- **Glassy bar (2026-12-21).** Omarchy's clear bar got lost against busy
+  wallpapers, so `60-settings.sh` sets `omarchy bar background glassy`
+  (blurred, theme background at 35%). `opaque` is the next step up if it's
+  still hard to read; anything in between means cloning the bar plugin.
 - **Login opens a fixed set of apps in fixed tiles**, like a PowerToys
   workspace: Linear, Slack, TimeKeeper and Discord in four equal rows on the
   left monitor's workspace 1, Chrome and Claude as tabs in one group on the

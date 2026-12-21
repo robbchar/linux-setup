@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step: settings — Omarchy settings changed through its CLI (the 12-hour clock)
+# Step: settings — Omarchy settings changed through its CLI (12-hour clock, glassy bar)
 set -euo pipefail
 # shellcheck source=../../lib/common.sh
 source "$REPO_DIR/lib/common.sh"
@@ -15,4 +15,14 @@ if [[ "$current" == "$clock" ]]; then
 else
   run omarchy bar set omarchy.clock format "$clock"
   ok "bar clock now shows '$clock' (was '${current:-unset}')"
+fi
+
+# Glassy bar: a blurred, tinted strip, so the bar reads over any wallpaper.
+background="glassy"
+current="$(omarchy bar background 2>/dev/null || true)"
+if [[ "$current" == "$background" ]]; then
+  skip "bar background already $background"
+else
+  run omarchy bar background "$background"
+  ok "bar background now $background (was '${current:-unset}')"
 fi
