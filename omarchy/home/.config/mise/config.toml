@@ -1,0 +1,11 @@
+# mise (Omarchy's version manager; its bash rc activates it).
+# Pins for projects that need something other than Arch's current release.
+
+[settings]
+# Use .nvmrc / .node-version to switch Node per project (elevate/ui pins 22).
+# Python stays with uv, which reads .python-version itself.
+idiomatic_version_file_enable_tools = ["node"]
+
+[tools]
+# infrastructure's state was written by 1.17; Arch ships an older release.
+terraform = "1.17"

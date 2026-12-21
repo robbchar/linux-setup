@@ -7,3 +7,5 @@ progress                 # `progress -m` shows % for cp/mv/dd already running
 shellcheck               # lints this repo's scripts
 corepack                 # provides yarn (latest); Node 25+ no longer bundles it
 ntfs-3g                  # driver for the Windows drive at /mnt/windows (NOTES.md)
+aws-cli-v2               # infrastructure: aws sso login --profile shared-dev
+google-cloud-cli         # infrastructure: gcloud auth (Greenbrook account)

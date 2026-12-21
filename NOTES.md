@@ -50,8 +50,13 @@ Add to this as you notice them while using it. These drive what gets built next.
   Windows import scripts all use it).
 - **Node from Arch's `nodejs`, Yarn through corepack.** Node 25+ no longer
   bundles corepack, so it's its own package. Arch's `yarn` package is the 1.x
-  line, so corepack provides the latest. mise (Omarchy's version manager) is
-  there if a project pins a Node version.
+  line, so corepack provides the latest. Pinned versions come from mise
+  (Omarchy's version manager), configured in `omarchy/home/.config/mise/`:
+  it reads `.nvmrc` for Node (elevate/ui pins 22) and pins Terraform to 1.17
+  globally (infrastructure's state was written by 1.17; Arch ships older).
+  Python versions come from uv, which reads `.python-version` itself. Not fnm.
+- **Cloud CLIs from Arch's repo:** `aws-cli-v2` and `google-cloud-cli`, for
+  infrastructure.
 - **Apps:** VS Code through Omarchy's curated installer; TIDAL Hi-Fi from the
   AUR (`tidal-hifi-bin`, for High/Max quality); Discord as Omarchy's web app.
   No Flatpak.
@@ -76,6 +81,10 @@ Add to this as you notice them while using it. These drive what gets built next.
   Dropped from settings: Windows-path permissions, the `term-here` plugin dir.
   Code-tab session presets come over with `shared/scripts/import-windows-presets.sh`,
   run with Claude Desktop quit (it rewrites that file while open).
+  The 2026-12-21 move from WSL used a stage.sh handoff folder instead
+  (`~/omarchy-handoff`). Newer rules and hooks in it were ported into this
+  repo, not untarred over `~`. Memory was copied one way: the Windows copy is
+  a frozen backup, with no shared symlink.
 - **The Windows drive mounts read/write at `/mnt/windows`** (2026-12-21), so
   Obsidian on both systems opens the same vaults in place, and TimeKeeper's
   hand-off copies its data there. The line lives in `/etc/fstab`, not in a step:
