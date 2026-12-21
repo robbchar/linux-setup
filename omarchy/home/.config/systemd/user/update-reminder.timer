@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly reminder to apply pending system updates
+
+[Timer]
+OnCalendar=Fri 16:00
+# Missed while the machine was off: runs at the next login instead.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

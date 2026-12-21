@@ -95,6 +95,18 @@ Add to this as you notice them while using it. These drive what gets built next.
     `C:\Users\Admin\Obsidian\`.
   - The line it replaced used ntfs3:
     `uid=1000,gid=1000,windows_names,nofail,x-systemd.before=user@1000.service`.
+- **Updates: weekly, by hand, at a stopping point** (2026-12-21). Always
+  `omarchy update`: Arch doesn't support partial upgrades, so it's everything
+  or nothing. It snapshots first (keeps 5), prunes the package cache and
+  reviews orphans, so there's no extra housekeeping to schedule. Packages come
+  from Omarchy's tested mirror snapshot, not straight from Arch.
+  - The bar's update icon only lights for new Omarchy releases after the first
+    update, so `update-reminder.timer` covers the rest: Fridays at 4pm (or the
+    next login if missed) it sends a notification when `checkupdates` finds
+    anything, saying whether a kernel is in it. Clicking it runs the update,
+    the same as the bar icon. `update-reminder` runs the check by hand.
+  - Not unattended: `omarchy update -y` still needs sudo, restarts Chrome and
+    ends with a reboot prompt.
 - **No `cmd | grep -q` under pipefail.** grep -q exits on the first match, the
   writer dies of SIGPIPE (141) and the check fails. Capture the output and
   test it with `[[ ]]` instead.

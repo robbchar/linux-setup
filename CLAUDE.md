@@ -120,6 +120,7 @@ Apply changes live:
 - Omarchy shell (`shell.json`): reloads on save
 - foot: new windows pick up config changes, or `omarchy restart terminal`
 - Bash: `exec bash`
+- systemd user units: `systemctl --user daemon-reload`, then restart the timer
 
 ## Commits
 
