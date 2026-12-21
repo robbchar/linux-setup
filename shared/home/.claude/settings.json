@@ -124,7 +124,8 @@
     ]
   },
   "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/Projects/ai-tools/claude/mods/seasonal-theme"
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/Projects/ai-tools/claude/mods/seasonal-theme",
+    "CLAUDE_CODE_PLUGIN_DIR_WATCH": "1"
   },
   "hooks": {
     "SessionStart": [
@@ -135,6 +136,37 @@
             "type": "command",
             "command": "bash '/home/robbchar/.claude/hooks/herdr-agent-state.sh' session",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat ~/.claude/hooks/postcompact_reminder.md"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat ~/.claude/hooks/precompact_summary_instructions.md"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/skills/memory-upkeep/memory_lint_hook.py\"; [ -f \"$f\" ] && python3 \"$f\" || true",
+            "timeout": 15
           }
         ]
       }
