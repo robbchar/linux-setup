@@ -18,6 +18,10 @@ Senior full-stack developer, frontend-leaning: React, TypeScript, Tailwind, Radi
 - For PR review comments, propose the fix before implementing.
 - For Linear tickets, read the issue's comments too.
 - PRs must be up to date with their base before merging. Before merging, or calling a PR ready to merge, check it isn't behind; if it is, sync it and wait for CI on the new head. Two PRs that each pass alone can still break main together.
+- Before opening a PR or marking it ready:
+  - Map each clause of the ticket's plan item for this PR to the diff; list any clause not done, and why, in the PR body.
+  - After every merge of the base branch, re-run the search for any name the PR removes or renames, across code, tests and docs (`/drift-check` does this).
+  - For each doc edit, check the rendered Markdown and point each factual sentence at the code that backs it.
 
 ## Code
 
@@ -30,6 +34,11 @@ Senior full-stack developer, frontend-leaning: React, TypeScript, Tailwind, Radi
 - Behavior changes need tests; a feature isn't done without them.
 - TS/JS: colocate tests (`Feature.tsx` → `Feature.test.tsx`), no `tests/` directory. Python: follow the project's layout (usually a top-level `tests/`).
 - Never run tests in watch mode (e.g. `vitest --run`).
+
+## Reviews
+
+- Every code review, `/code-review` included, also reports test findings with `path:line`: changed behavior no test would catch if it broke, and tests that pass whether or not the behavior holds (data already in the asserted order, expected values computed by the code under test, text matched anywhere in a container, a count with no check of which items).
+- To prove a test can fail, run `/test-review`: it breaks each changed behavior and reports what the tests miss.
 
 ## Docs
 
