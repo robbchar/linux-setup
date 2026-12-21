@@ -76,6 +76,25 @@ Add to this as you notice them while using it. These drive what gets built next.
   Dropped from settings: Windows-path permissions, the `term-here` plugin dir.
   Code-tab session presets come over with `shared/scripts/import-windows-presets.sh`,
   run with Claude Desktop quit (it rewrites that file while open).
+- **The Windows drive mounts read/write at `/mnt/windows`** (2026-12-21), so
+  Obsidian on both systems opens the same vaults in place, and TimeKeeper's
+  hand-off copies its data there. The line lives in `/etc/fstab`, not in a step:
+  `UUID=8CF24643F246322E  /mnt/windows  ntfs-3g  uid=1000,gid=1000,dmask=0022,fmask=0133,windows_names,norecover,nofail,x-systemd.automount,x-systemd.before=user@1000.service  0  0`
+  - ntfs-3g, not the kernel's ntfs3: it forces a read-only mount when Windows
+    is hibernated. `norecover` refuses a drive Windows didn't close properly,
+    `windows_names` refuses names Windows can't open, and
+    `x-systemd.before=user@1000.service` keeps it mounted until TimeKeeper's
+    logout copy is done.
+  - Windows needs Fast Startup off, and must be shut down, never slept, before
+    switching. Updates can turn Fast Startup back on; saves failing on Omarchy
+    and `findmnt -no OPTIONS /mnt/windows` showing `ro` mean that.
+  - If Omarchy goes off without shutting down while the drive is mounted, the
+    drive is left dirty and won't mount. Boot Windows once to repair it.
+  - ntfs-3g can't open OneDrive folders: they keep a cloud reparse tag even
+    when signed out. So the vaults live outside OneDrive, in
+    `C:\Users\Admin\Obsidian\`.
+  - The line it replaced used ntfs3:
+    `uid=1000,gid=1000,windows_names,nofail,x-systemd.before=user@1000.service`.
 - **No `cmd | grep -q` under pipefail.** grep -q exits on the first match, the
   writer dies of SIGPIPE (141) and the check fails. Capture the output and
   test it with `[[ ]]` instead.
