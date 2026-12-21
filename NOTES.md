@@ -13,11 +13,12 @@ Add to this as you notice them while using it. These drive what gets built next.
   became a thin personal layer: `shared/` (any distro) and `omarchy/` (only
   what differs from Omarchy's defaults). The Ubuntu + Sway version is at tag
   `ubuntu-sway`.
-- **Omarchy's defaults unless there's a reason.** Kept from the Sway days
-  only the slower pointer (`sensitivity = -0.5`; the libinput default felt far
-  too fast) and the 12-hour bar clock. Dropped: click to focus (Omarchy
-  focuses on mouse-over), the pinned Catppuccin theme (themes are picked in
-  Omarchy now), and the slate blue background (backgrounds come with the theme).
+- **Omarchy's defaults unless there's a reason.** Kept from the Sway days only
+  the slower pointer (`sensitivity = -0.3`; the libinput default felt far too
+  fast, and the Sway days' -0.5 too slow) and the 12-hour bar clock. Dropped:
+  click to focus (Omarchy focuses on mouse-over), the pinned Catppuccin theme
+  (themes are picked in Omarchy now), and the slate blue background
+  (backgrounds come with the theme).
 - **Login opens a fixed set of apps in fixed tiles**, like a PowerToys
   workspace: Linear, Slack, TimeKeeper and Discord in four equal rows on the
   left monitor's workspace 1, Chrome and Claude as tabs in one group on the
