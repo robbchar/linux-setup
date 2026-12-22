@@ -30,6 +30,7 @@ The old Ubuntu + Sway version of this repo is at the `ubuntu-sway` tag.
 | Update reminder | Fridays 4pm, a notification when updates are pending; click it to run `omarchy update` | `omarchy/home/.config/systemd/user/`, `omarchy/home/.local/bin/update-reminder`, `omarchy/steps/70-timers.sh` |
 | Keys | Super+Tab / Super+Shift+Tab switch tabs in a tab group (next/previous workspace elsewhere) | `omarchy/home/.config/hypr/bindings.lua` |
 | Login apps | Opens your apps on set monitors, workspaces and tiles at login; Super+Shift+R reopens the ones that have closed | `omarchy/home/.config/hypr/autostart.lua` (list), `login-layout.lua` |
+| iPhone messages | BlueFerry over Bluetooth, with a bar widget; pair the phone by hand from the widget | `omarchy/steps/55-blueferry.sh` |
 | Apps | VS Code, TIDAL Hi-Fi, Linear (web app), Yarn (via corepack), tree, pv, progress, shellcheck | `omarchy/packages/`, `omarchy/steps/50-apps.sh` |
 
 Everything else is Omarchy's default: foot as the terminal, Chrome, Obsidian,

@@ -68,6 +68,27 @@ Add to this as you notice them while using it. These drive what gets built next.
     `60-settings.sh` moves the lock from 5 idle minutes to 15.
   - Even denser needs ttfx's own options, which omacom/omarchy-screensaver#16
     would expose; #15 would give each monitor its own grid.
+- **iPhone messages through BlueFerry (2026-12-22)**, with its bar widget: it
+  uses the phone over Bluetooth, so no Mac or Apple login, unlike BlueBubbles.
+  Experimental, and it only has messages that arrive while connected. It isn't
+  in the Arch repos or the AUR, so `55-blueferry.sh` pins a release and its
+  checksums; `omarchy update` won't upgrade it, and a new Python minor version
+  (3.15) needs a newer release. Its package runs `bluetoothd` with `-E -P hfp`.
+- **Matrix rain as the screensaver** (2026-12-22). Omarchy picks a random
+  effect and has no setting to pin one, so a bash function in
+  `~/.config/bash/screensaver.sh` adds the flags. The idle service and the menu
+  both launch it with `bash -lc`, so `65-screensaver.sh` loads the function above
+  `~/.bashrc`'s interactive check. Cloning the idle plugin would have meant
+  owning the lock code too. If Omarchy changes how it launches the screensaver,
+  random effects come back.
+  - One character grid is shared by every monitor and centered on each, so the
+    default (245x45, from the landscape one) left the portrait one mostly
+    empty. `--cols 245 --rows 108` covers both, and the taller grid makes the
+    rain denser. Change them if the monitors change.
+  - The lock closes it and the monitors turn off seconds later, so
+    `60-settings.sh` moves the lock from 5 idle minutes to 15.
+  - Even denser needs ttfx's own options, which omacom/omarchy-screensaver#16
+    would expose; #15 would give each monitor its own grid.
 - **No Spotify.** Its Omarchy web app and Super+Shift+M binding are removed.
 - **Super+Tab switches tabs in a tab group** (Super+G), and still goes to the
   next workspace everywhere else; Super+Shift+Tab mirrors it. That replaces
