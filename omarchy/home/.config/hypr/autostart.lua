@@ -22,16 +22,16 @@
 
 local layout = {
   {
-    -- Left, portrait: Linear, Slack, TimeKeeper, Discord in four equal rows.
+    -- Left, portrait: Slack, TimeKeeper, Linear, Discord in four equal rows.
     -- Each split halves a tile, so the bottom half is split off first.
     monitor = "S34J55x",
     workspace = 1,
-    column = { "linear", "slack", "timekeeper", "discord" },
+    column = { "slack", "timekeeper", "linear", "discord" },
     apps = {
-      { id = "linear", class = "chrome-linear.app__-Default", run = o.launch_webapp("https://linear.app") },
-      { id = "timekeeper", class = "timekeeper", run = o.launch("timekeeper"), split = "linear" },
-      { id = "slack", class = "slack", run = o.launch("slack"), split = "linear" },
-      { id = "discord", class = "chrome-discord.com__channels_@me-Default", run = o.launch_webapp("https://discord.com/channels/@me"), split = "timekeeper" },
+      { id = "slack", class = "slack", run = o.launch("slack") },
+      { id = "linear", class = "chrome-linear.app__-Default", run = o.launch_webapp("https://linear.app"), split = "slack" },
+      { id = "timekeeper", class = "timekeeper", run = o.launch("timekeeper"), split = "slack" },
+      { id = "discord", class = "chrome-discord.com__channels_@me-Default", run = o.launch_webapp("https://discord.com/channels/@me"), split = "linear" },
     },
   },
   {

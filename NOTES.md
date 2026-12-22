@@ -24,7 +24,7 @@ Add to this as you notice them while using it. These drive what gets built next.
   (blurred, theme background at 35%). `opaque` is the next step up if it's
   still hard to read; anything in between means cloning the bar plugin.
 - **Login opens a fixed set of apps in fixed tiles**, like a PowerToys
-  workspace: Linear, Slack, TimeKeeper and Discord in four equal rows on the
+  workspace: Slack, TimeKeeper, Linear and Discord in four equal rows on the
   left monitor's workspace 1, Chrome and Claude as tabs in one group on the
   right's workspace 3, and a foot terminal in the Quake console. Hyprland has
   no session restore. The list is in `hypr/autostart.lua`, edited by hand
