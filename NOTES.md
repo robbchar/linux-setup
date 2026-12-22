@@ -49,25 +49,16 @@ Add to this as you notice them while using it. These drive what gets built next.
   (`journalctl --user -b -t linux-setup-login-layout`).
 - **Super+Shift+R reopens login apps that have closed** (2026-12-22), after
   running out of memory closed Chrome, its web apps and Claude mid-session. It
-  runs the login list for the apps with no window; open apps stay on the
-  workspace they're on. The tile an app used to split may be gone, so it splits
-  the tallest one left in its column, and the column is swapped back into the
-  order listed in `autostart.lua`. Chrome joins the tab group if one is open.
-- **Matrix rain as the screensaver** (2026-12-22). Omarchy picks a random
-  effect and has no setting to pin one, so a bash function in
-  `~/.config/bash/screensaver.sh` adds the flags. The idle service and the menu
-  both launch it with `bash -lc`, so `65-screensaver.sh` loads the function above
-  `~/.bashrc`'s interactive check. Cloning the idle plugin would have meant
-  owning the lock code too. If Omarchy changes how it launches the screensaver,
-  random effects come back.
-  - One character grid is shared by every monitor and centered on each, so the
-    default (245x45, from the landscape one) left the portrait one mostly
-    empty. `--cols 245 --rows 108` covers both, and the taller grid makes the
-    rain denser. Change them if the monitors change.
-  - The lock closes it and the monitors turn off seconds later, so
-    `60-settings.sh` moves the lock from 5 idle minutes to 15.
-  - Even denser needs ttfx's own options, which omacom/omarchy-screensaver#16
-    would expose; #15 would give each monitor its own grid.
+  runs the login list for the apps with no window. The tile an app used to
+  split may be gone, so it splits the tallest one left in its column, and the
+  column is swapped back into the order listed in `autostart.lua`. Chrome joins
+  the tab group if one is open.
+- **Super+Shift+R also moves open login apps back** (2026-12-22), even ones
+  moved on purpose: one "put my desktop back" key is easier to remember than
+  two. It returns apps from other workspaces, re-tiles floating ones, takes
+  left-column windows out of fullscreen, and regroups Chrome and Claude. If one
+  of an app's windows is in place, its others stay put. The console is skipped,
+  since any terminal has its window class. Tile sizes aren't evened out.
 - **iPhone messages through BlueFerry (2026-12-22)**, with its bar widget: it
   uses the phone over Bluetooth, so no Mac or Apple login, unlike BlueBubbles.
   Experimental, and it only has messages that arrive while connected. It isn't

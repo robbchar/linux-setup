@@ -1,7 +1,8 @@
 -- Apps that open at login, each on its own monitor and workspace, in the same
 -- tiles every time (login-layout.lua does the placing, and picks up again if
 -- Hyprland reloads partway). Only the login launch is placed: apps you open
--- later open wherever you are. Super+Shift+R reopens the ones that have closed.
+-- later open wherever you are. Super+Shift+R puts them all back: it reopens the
+-- ones that have closed and moves back the ones that are out of place.
 --
 -- Each group is one workspace:
 --   monitor    part of the monitor's description (hyprctl monitors | grep description)

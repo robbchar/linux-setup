@@ -28,12 +28,13 @@ end
 o.rebind("SUPER + TAB", "Next tab in a group, or next workspace", o.linux_setup.tab_or_workspace(1))
 o.rebind("SUPER + SHIFT + TAB", "Previous tab in a group, or previous workspace", o.linux_setup.tab_or_workspace(-1))
 
--- Opens the login apps (autostart.lua) that have closed, back in their places.
+-- Opens the login apps (autostart.lua) that have closed, and moves back the
+-- ones that are out of place.
 local function reopen_login_apps()
   o.linux_setup.reopen_login_apps()
 end
 o.bind_expressions[reopen_login_apps] = "o.linux_setup.reopen_login_apps"
-o.bind("SUPER + SHIFT + R", "Reopen login apps", reopen_login_apps)
+o.bind("SUPER + SHIFT + R", "Put login apps back in place", reopen_login_apps)
 
 -- Drops Omarchy's Super+Shift+M ("Music", which opens Spotify); Spotify isn't used.
 hl.unbind("SUPER + SHIFT + M")
