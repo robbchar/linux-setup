@@ -17,6 +17,10 @@
 -- list is done; one older than MAX_AGE_S is dropped, so a reload later in the
 -- day launches nothing.
 --
+-- Reopening (M.reopen) runs the same list later in the session, for apps that
+-- have closed. Their tiles are gone, so a missing app splits the tallest tile
+-- left in its column, and the column is put back in order at the end.
+--
 -- Every step is logged: journalctl --user -b -t linux-setup-login-layout
 
 local TAG = "linux-setup-login-layout"
@@ -29,6 +33,8 @@ local runtime, instance = os.getenv("XDG_RUNTIME_DIR"), os.getenv("HYPRLAND_INST
 local MARKER = runtime and instance and (runtime .. "/hypr/" .. instance .. "/" .. TAG)
 
 local steps, step, opened, timer, resume_timer = {}, nil, {}, nil, nil
+local busy = false -- a login or reopen is still working through its list
+local on_done = nil -- runs once when the list is finished
 
 local function quote(text)
   return "'" .. (tostring(text):gsub("'", [['\'']])) .. "'"
@@ -49,6 +55,8 @@ local function read_marker()
     local key, a, b = line:match("^(%S+) (%S+) ?(%S*)$")
     if key == "start" then
       state.start = tonumber(a)
+    elseif key == "mode" then
+      state.mode = a
     elseif key == "launched" then
       state.launched[a] = tonumber(b)
     end
@@ -86,6 +94,63 @@ local function find_monitor(model)
   return hl.get_active_monitor()
 end
 
+-- The mapped, tiled windows of an app list that are on their own workspace.
+local function windows_in_place(group)
+  local id = o.workspaces.workspace_id(find_monitor(group.monitor), group.workspace)
+  local wanted, found = {}, {}
+  for _, app in ipairs(group.apps) do
+    wanted[app.class] = app.id
+  end
+  for _, window in ipairs(hl.get_windows()) do
+    local app = window.mapped and not window.floating and wanted[window.class]
+    if app and not found[app] and window.workspace and window.workspace.id == id then
+      found[app] = window
+    end
+  end
+  return found
+end
+
+-- What a missing app should open against: the tallest tile in its column, or
+-- the group's tabs if any are open. nil leaves it to the workspace's focus.
+local function reopen_target(group)
+  local best
+  for _, window in pairs(windows_in_place(group)) do
+    if group.column then
+      if not best or window.size.y > best.size.y then
+        best = window
+      end
+    elseif window.group then
+      best = window
+    end
+  end
+  return best and best.address
+end
+
+-- Swaps a column's windows into its listed order; the tiles keep their sizes.
+local function sort_column(group)
+  local found, current, want = windows_in_place(group), {}, {}
+  for _, id in ipairs(group.column) do
+    if found[id] then
+      want[#want + 1] = found[id].address
+      current[#current + 1] = { address = found[id].address, y = found[id].at.y }
+    end
+  end
+  table.sort(current, function(a, b)
+    return a.y < b.y
+  end)
+  for i, address in ipairs(want) do
+    for j = i + 1, #current do
+      if current[i].address ~= address and current[j].address == address then
+        hl.dispatch(hl.dsp.window.swap({
+          window = "address:" .. current[i].address,
+          target = "address:" .. address,
+        }))
+        current[i], current[j] = current[j], current[i]
+      end
+    end
+  end
+end
+
 local launch_next
 
 local function next_step()
@@ -102,13 +167,22 @@ launch_next = function()
   step = table.remove(steps, 1)
   if not step then
     clear_marker()
+    busy = false
     log("done")
+    local finish = on_done
+    on_done = nil
+    if finish then
+      finish()
+    end
     return
   end
 
   local monitor = find_monitor(step.monitor)
   o.workspaces.focus(step.workspace, monitor.name)()
   local target = step.split and opened[step.split]
+  if step.reopen then
+    target = reopen_target(step.reopen)
+  end
   if target then
     hl.dispatch(hl.dsp.focus({ window = "address:" .. target }))
   end
@@ -151,11 +225,14 @@ local function on_window(window)
 
   -- Let the open finish before moving focus or the window again.
   hl.timer(function()
-    if done.group then
+    if done.group and not window.group then
       -- An app that splits it later joins as a tab (group:auto_group).
       hl.dispatch(hl.dsp.group.toggle({ window = "address:" .. window.address }))
     end
     if done.console then
+      if window.group then
+        hl.dispatch(hl.dsp.window.move({ out_of_group = true, window = "address:" .. window.address }))
+      end
       -- Moving a window onto the Quake console, as Super+Shift+` does, keeps
       -- Omarchy from also seeding the new console with its agent picker.
       hl.dispatch(hl.dsp.window.move({ workspace = CONSOLE, follow = false, window = "address:" .. window.address }))
@@ -195,6 +272,7 @@ local function plan(layout, state)
           console = app.console,
           monitor = group.monitor,
           workspace = group.workspace,
+          reopen = state and state.mode == "reopen" and group or nil,
         }
       end
     end
@@ -212,10 +290,30 @@ local function plan(layout, state)
 end
 
 -- layout: a list of { monitor = <part of its description>, workspace = <1-10>,
--- apps = { { id, class, run, split?, group?, console? }, ... } }, opened in order.
+-- apps = { { id, class, run, split?, group?, console? }, ... }, column? = { id,
+-- ... } from top to bottom }, opened in order.
 local function open_layout(layout, state)
+  busy = true
   steps, opened = plan(layout, state)
   launch_next()
+end
+
+-- Once a reopen's list is done: order the columns, then go back to the window
+-- that had focus. The delay lets the last window take its tile first.
+local function finish_reopen(layout, focused)
+  local address = focused and focused.address
+  on_done = function()
+    hl.timer(function()
+      for _, group in ipairs(layout) do
+        if group.column then
+          sort_column(group)
+        end
+      end
+      if address then
+        hl.dispatch(hl.dsp.focus({ window = "address:" .. address }))
+      end
+    end, { timeout = 200, type = "oneshot" })
+  end
 end
 
 local M = {}
@@ -239,11 +337,34 @@ function M.resume(layout)
     clear_marker()
     return
   end
-  log("reload " .. age .. "s after login: resuming")
+  busy = true
+  log("reload " .. age .. "s after " .. (state.mode or "login") .. ": resuming")
   -- Let the reload finish applying before focusing or launching anything.
   resume_timer = hl.timer(function()
+    if state.mode == "reopen" then
+      finish_reopen(layout)
+    end
     open_layout(layout, state)
   end, { timeout = 1000, type = "oneshot" })
+end
+
+-- Later in the session: opens the listed apps that have no window, in place.
+-- Apps that are open stay on the workspace they're on.
+function M.reopen(layout)
+  if busy then
+    log("reopen: already opening apps")
+    return
+  end
+  local state = { mode = "reopen", launched = {} }
+  local missing = #plan(layout, state)
+  log("reopen: opening " .. missing .. " apps")
+  if missing == 0 then
+    hl.exec_cmd("notify-send 'Login apps' 'They are all open already.'")
+  end
+  write_marker("start " .. os.time(), "w")
+  write_marker("mode reopen now")
+  finish_reopen(layout, hl.get_active_window())
+  open_layout(layout, state)
 end
 
 -- Logs the apps a resume would launch now, without launching anything.

@@ -47,6 +47,12 @@ Add to this as you notice them while using it. These drive what gets built next.
   with the apps that have no window yet, waiting for (not relaunching) one
   launched just before the reload. Steps are logged to the journal
   (`journalctl --user -b -t linux-setup-login-layout`).
+- **Super+Shift+R reopens login apps that have closed** (2026-12-22), after
+  running out of memory closed Chrome, its web apps and Claude mid-session. It
+  runs the login list for the apps with no window; open apps stay on the
+  workspace they're on. The tile an app used to split may be gone, so it splits
+  the tallest one left in its column, and the column is swapped back into the
+  order listed in `autostart.lua`. Chrome joins the tab group if one is open.
 - **No Spotify.** Its Omarchy web app and Super+Shift+M binding are removed.
 - **Super+Tab switches tabs in a tab group** (Super+G), and still goes to the
   next workspace everywhere else; Super+Shift+Tab mirrors it. That replaces

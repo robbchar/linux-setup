@@ -1,11 +1,13 @@
 -- Apps that open at login, each on its own monitor and workspace, in the same
 -- tiles every time (login-layout.lua does the placing, and picks up again if
 -- Hyprland reloads partway). Only the login launch is placed: apps you open
--- later open wherever you are.
+-- later open wherever you are. Super+Shift+R reopens the ones that have closed.
 --
 -- Each group is one workspace:
 --   monitor    part of the monitor's description (hyprctl monitors | grep description)
 --   workspace  1-10, counted per monitor the way Super+1..0 counts them
+--   column     for a single column of tiles, its apps from top to bottom, so
+--              reopening can put them back in order
 -- Each app, started in the order listed:
 --   id         a name, for split
 --   class      its window class (hyprctl clients | grep class)
@@ -23,6 +25,7 @@ local layout = {
     -- Each split halves a tile, so the bottom half is split off first.
     monitor = "S34J55x",
     workspace = 1,
+    column = { "linear", "slack", "timekeeper", "discord" },
     apps = {
       { id = "linear", class = "chrome-linear.app__-Default", run = o.launch_webapp("https://linear.app") },
       { id = "timekeeper", class = "timekeeper", run = o.launch("timekeeper"), split = "linear" },
@@ -51,6 +54,11 @@ end)
 
 -- Every config load, so a reload during login carries on where it stopped.
 login_layout.resume(layout)
+
+-- Super+Shift+R (bindings.lua).
+o.linux_setup.reopen_login_apps = function()
+  login_layout.reopen(layout)
+end
 
 -- Logs what a resume would launch now, without launching anything:
 --   hyprctl dispatch 'function() o.linux_setup.login_layout_pending() end'
