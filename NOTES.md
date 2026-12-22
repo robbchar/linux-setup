@@ -136,6 +136,12 @@ Add to this as you notice them while using it. These drive what gets built next.
     the same as the bar icon. `update-reminder` runs the check by hand.
   - Not unattended: `omarchy update -y` still needs sudo, restarts Chrome and
     ends with a reboot prompt.
+- **Claude Desktop is told to use the keyring** (2026-12-21). It only picks
+  gnome-keyring by itself on desktops it recognizes, not Hyprland, so it asked
+  to authorize this computer after every restart.
+  `~/.config/claude-desktop-flags.conf`, read by the package's launcher, passes
+  `--password-store=gnome-libsecret`. `[safeStorage] isEncryptionAvailable=false`
+  in `~/.config/Claude/logs/main.log` means it isn't being used.
 - **No `cmd | grep -q` under pipefail.** grep -q exits on the first match, the
   writer dies of SIGPIPE (141) and the check fails. Capture the output and
   test it with `[[ ]]` instead.
