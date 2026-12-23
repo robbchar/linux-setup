@@ -31,6 +31,7 @@ The old Ubuntu + Sway version of this repo is at the `ubuntu-sway` tag.
 | Keys | Super+Tab / Super+Shift+Tab switch tabs in a tab group (next/previous workspace elsewhere) | `omarchy/home/.config/hypr/bindings.lua` |
 | Login apps | Opens your apps on set monitors, workspaces and tiles at login; Super+Shift+R reopens closed ones and moves the rest back in place, and shows their workspaces | `omarchy/home/.config/hypr/autostart.lua` (list), `login-layout.lua` |
 | iPhone messages | BlueFerry over Bluetooth, with a bar widget; pair the phone by hand from the widget | `omarchy/steps/55-blueferry.sh` |
+| News | Headlines from chosen outlets plus Bluesky trends, in a bar widget; edit `outlets.json` to change outlets | `omarchy/plugins/robbchar.news/`, `omarchy/steps/56-news.sh` |
 | Apps | VS Code, TIDAL Hi-Fi, Linear (web app), Yarn (via corepack), tree, pv, progress, shellcheck | `omarchy/packages/`, `omarchy/steps/50-apps.sh` |
 
 Everything else is Omarchy's default: foot as the terminal, Chrome, Obsidian,

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "robbchar.news",
+  "name": "News",
+  "version": "1.0.0",
+  "author": "robbchar",
+  "description": "Headlines from chosen outlets and Bluesky trends. Fetches over the network in the background.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "News",
+    "description": "Headlines from chosen outlets and Bluesky trends",
+    "category": "News",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": { "refreshMinutes": 15 },
+    "schema": [
+      { "key": "refreshMinutes", "type": "integer", "label": "Refresh every (minutes, 0 for only when opened)", "min": 0, "max": 240, "step": 5, "defaultValue": 15 }
+    ]
+  }
+}

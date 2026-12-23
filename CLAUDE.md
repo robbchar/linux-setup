@@ -40,6 +40,7 @@ omarchy/              only what differs from Omarchy's defaults (runs only on Om
   home/               mirrors ~, same as shared/home
   packages/pacman.txt Arch packages Omarchy doesn't install
   packages/aur.txt    AUR packages
+  plugins/            our own Omarchy shell plugins, each folder linked whole by its step
   steps/NN-name.sh    packages, apps, settings
 ```
 
@@ -109,6 +110,7 @@ Claude tooling lives in two repos:
 ```bash
 bash -n install.sh lib/*.sh shared/steps/*.sh omarchy/steps/*.sh shared/scripts/*.sh   # syntax
 shellcheck install.sh lib/*.sh shared/steps/*.sh omarchy/steps/*.sh shared/scripts/*.sh
+python3 -m unittest discover tests           # the news widget's fetcher
 bash install.sh --dry-run                    # what would change
 hyprctl reload && hyprctl configerrors       # after editing hypr/*.lua
 omarchy menu keybindings --print             # check the key list

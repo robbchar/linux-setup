@@ -73,6 +73,16 @@ Add to this as you notice them while using it. These drive what gets built next.
   in the Arch repos or the AUR, so `55-blueferry.sh` pins a release and its
   checksums; `omarchy update` won't upgrade it, and a new Python minor version
   (3.15) needs a newer release. Its package runs `bluetoothd` with `-E -P hfp`.
+- **News in the bar (2026-12-23)**, as a small plugin of our own, since no
+  Omarchy news widget turned up. Outlets' RSS feeds supply the articles and
+  Bluesky's trends sit below them; neither needs a login. Trends are site-wide,
+  not from the personal feed, which would need an app password. The trends
+  endpoint is one Bluesky marks unspecced, so it may change; the outlets keep
+  working without it. Each outlet gets at most 3 of the 20 stories. The plugin
+  folder is linked whole by `56-news.sh`, because Omarchy refuses symlinks
+  inside a plugin. The running shell keeps its copy of the QML, so run
+  `omarchy restart shell` after editing it; `outlets.json` and `news.py` are
+  read on every fetch.
 - **Matrix rain as the screensaver** (2026-12-22). Omarchy picks a random
   effect and has no setting to pin one, so a bash function in
   `~/.config/bash/screensaver.sh` adds the flags. The idle service and the menu
