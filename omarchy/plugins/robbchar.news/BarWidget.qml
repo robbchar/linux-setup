@@ -12,6 +12,7 @@ BarWidget {
   implicitHeight: button.implicitHeight
 
   property var stories: []
+  property var following: []
   property var trends: []
   property var failed: []
   property bool loaded: false
@@ -24,7 +25,7 @@ BarWidget {
 
   readonly property string script: decodeURIComponent(String(Qt.resolvedUrl("news.py")).replace("file://", ""))
   readonly property int refreshMinutes: Math.max(0, Number(setting("refreshMinutes", 15)) || 0)
-  readonly property int newCount: stories.filter(story => story.time > seenAt).length
+  readonly property int newCount: stories.concat(following).filter(story => story.time > seenAt).length
 
   function close() { popupOpen = false }
 
@@ -61,6 +62,7 @@ BarWidget {
     loaded = true
     now = Date.now() / 1000
     stories = news.stories
+    following = news.following || []
     trends = news.trends
     failed = news.failed
     // A fetch that started before the card opened still has the older time.
@@ -169,6 +171,32 @@ BarWidget {
           id: column
           width: list.width
           spacing: Style.space(2)
+
+          PanelSectionHeader {
+            visible: root.following.length > 0
+            foreground: Commons.Color.popups.text
+            text: strings.t("following")
+            bottomPadding: Style.space(4)
+          }
+
+          Repeater {
+            model: root.following
+            StoryRow {
+              required property var modelData
+              title: modelData.title
+              detail: modelData.source + " · " + modelData.person + " · " + root.age(modelData.time)
+              isNew: modelData.time > root.dotsAfter
+              onClicked: root.openLink(modelData.url)
+            }
+          }
+
+          PanelSectionHeader {
+            visible: root.following.length > 0 && root.stories.length > 0
+            foreground: Commons.Color.popups.text
+            text: strings.t("latest")
+            topPadding: Style.space(10)
+            bottomPadding: Style.space(4)
+          }
 
           PanelSectionHeader {
             visible: root.stories.length === 0

@@ -1,5 +1,7 @@
 {
   "title": "News",
+  "following": "From people you follow",
+  "latest": "Latest from your outlets",
   "trending": "Trending on Bluesky",
   "refresh": "Refresh",
   "loading": "Loading…",

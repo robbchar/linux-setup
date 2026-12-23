@@ -4,7 +4,7 @@
   "name": "News",
   "version": "1.0.0",
   "author": "robbchar",
-  "description": "Headlines from chosen outlets and Bluesky trends. Fetches over the network in the background.",
+  "description": "Headlines from chosen outlets, Bluesky trends, and links from people you follow. Fetches over the network in the background.",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {

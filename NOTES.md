@@ -75,8 +75,11 @@ Add to this as you notice them while using it. These drive what gets built next.
   (3.15) needs a newer release. Its package runs `bluetoothd` with `-E -P hfp`.
 - **News in the bar (2026-12-23)**, as a small plugin of our own, since no
   Omarchy news widget turned up. Outlets' RSS feeds supply the articles and
-  Bluesky's trends sit below them; neither needs a login. Trends are site-wide,
-  not from the personal feed, which would need an app password. The trends
+  Bluesky's trends (site-wide) sit at the bottom; neither needs a login. Links
+  from people you follow go on top, and are optional: `news.py --login` checks
+  an app password and keeps it in the keyring, never in the repo. Following
+  rather than Discover, because it's people already chosen, not an algorithm's
+  picks. The trends
   endpoint is one Bluesky marks unspecced, so it may change; the outlets keep
   working without it. Each outlet gets at most 3 of the 20 stories. The plugin
   folder is linked whole by `56-news.sh`, because Omarchy refuses symlinks

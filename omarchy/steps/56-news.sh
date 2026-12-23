@@ -29,4 +29,5 @@ if jq -e --arg id "$plugin_id" '[.bar.layout[]?[]?.id] | index($id) != null' \
 else
   run omarchy plugin enable "$plugin_id" --section right
   ok "added the news widget to the bar"
+  echo "  For links from people you follow: python3 ~/.config/omarchy/plugins/$plugin_id/news.py --login"
 fi
