@@ -20,7 +20,12 @@
 -- Reopening (M.reopen) runs the same list later in the session: apps that have
 -- closed are launched, and open ones that are floating or on another workspace
 -- are moved back. Their tiles are gone, so each splits the tallest tile left in
--- its column. At the end the column is put back in order and the tabs regrouped.
+-- its column. At the end the column is put back in order, the tabs regrouped, and
+-- each listed workspace shown on its monitor.
+--
+-- Hyprland can leave a window's tile in another workspace's layout, on another
+-- monitor than the workspace the window reports. A reopen counts that as out of
+-- place too.
 --
 -- Every step is logged: journalctl --user -b -t linux-setup-login-layout
 
@@ -104,16 +109,29 @@ local function find_monitor(model)
   return connected_monitor(model) or hl.get_active_monitor()
 end
 
--- The mapped, tiled windows of an app list that are on their own workspace.
+-- Whether the middle of a window's tile is within a monitor.
+local function tile_on(window, monitor)
+  local width, height = monitor.width / monitor.scale, monitor.height / monitor.scale
+  if monitor.transform % 2 == 1 then
+    width, height = height, width
+  end
+  local x = window.at.x + window.size.x / 2 - monitor.x
+  local y = window.at.y + window.size.y / 2 - monitor.y
+  return x >= 0 and x < width and y >= 0 and y < height
+end
+
+-- The mapped, tiled windows of an app list that are on their own workspace,
+-- with their tiles on its monitor.
 local function windows_in_place(group)
-  local id = o.workspaces.workspace_id(find_monitor(group.monitor), group.workspace)
+  local monitor = find_monitor(group.monitor)
+  local id = o.workspaces.workspace_id(monitor, group.workspace)
   local wanted, found = {}, {}
   for _, app in ipairs(group.apps) do
     wanted[app.class] = app.id
   end
   for _, window in ipairs(hl.get_windows()) do
     local app = window.mapped and not window.floating and wanted[window.class]
-    if app and not found[app] and window.workspace and window.workspace.id == id then
+    if app and not found[app] and window.workspace and window.workspace.id == id and tile_on(window, monitor) then
       found[app] = window
     end
   end
@@ -230,11 +248,22 @@ local function next_step()
   launch_next()
 end
 
+-- A workspace showing on another monitor.
+local function visible_elsewhere(monitor)
+  for _, other in ipairs(hl.get_monitors()) do
+    if other.name ~= monitor.name and other.active_workspace then
+      return other.active_workspace.id
+    end
+  end
+end
+
 -- Tiles an open app on its own workspace again. regroup adds it to its tabs.
 local function move_back(current)
   local window = "address:" .. current.move
   local monitor = find_monitor(current.monitor)
+  local id = o.workspaces.workspace_id(monitor, current.workspace)
   local target = reopen_target(current.reopen)
+  local detour
   o.workspaces.focus(current.workspace, monitor.name)()
   if target then
     hl.dispatch(hl.dsp.focus({ window = "address:" .. target }))
@@ -249,10 +278,18 @@ local function move_back(current)
       if open.floating then
         hl.dispatch(hl.dsp.window.float({ action = "off", window = window }))
       end
+      -- Already on its workspace but tiled elsewhere: moving it there does
+      -- nothing until it has been on another one.
+      if open.workspace and open.workspace.id == id then
+        detour = visible_elsewhere(monitor)
+      end
     end
   end
+  if detour then
+    hl.dispatch(hl.dsp.window.move({ workspace = tostring(detour), follow = false, window = window }))
+  end
   hl.dispatch(hl.dsp.window.move({
-    workspace = tostring(o.workspaces.workspace_id(monitor, current.workspace)),
+    workspace = tostring(id),
     follow = false,
     window = window,
   }))
@@ -364,6 +401,17 @@ local function stray(group, app, in_place)
   return best and best.address
 end
 
+-- Whether a window reports its group's workspace but has its tile elsewhere.
+local function tiled_elsewhere(group, address)
+  local monitor = find_monitor(group.monitor)
+  local id = o.workspaces.workspace_id(monitor, group.workspace)
+  for _, window in ipairs(hl.get_windows()) do
+    if window.address == address then
+      return not window.floating and window.workspace and window.workspace.id == id and not tile_on(window, monitor)
+    end
+  end
+end
+
 -- The apps still to open, in order, and for a reopen the ones to move back. With a marker (a resume after a reload),
 -- apps that already have a window are skipped, and an app launched less than
 -- WAIT_MS ago is waited for instead of launched again.
@@ -377,7 +425,7 @@ local function plan(layout, state)
     end
   end
 
-  local todo, found = {}, {}
+  local todo, found, stuck = {}, {}, 0
   for _, group in ipairs(layout) do
     local reopen = state and state.mode == "reopen" and group or nil
     local in_place = reopen and windows_in_place(group)
@@ -386,7 +434,14 @@ local function plan(layout, state)
       if existing[app.class] and not move then
         found[app.id] = existing[app.class]
       else
-        todo[#todo + 1] = {
+        -- Windows tiled on the wrong monitor go first: until they leave, they
+        -- take up room in the column the others are measured against.
+        local at = #todo + 1
+        if move and tiled_elsewhere(group, move) then
+          stuck = stuck + 1
+          at = stuck
+        end
+        table.insert(todo, at, {
           id = app.id,
           class = app.class,
           run = app.run,
@@ -397,7 +452,7 @@ local function plan(layout, state)
           workspace = group.workspace,
           reopen = reopen,
           move = move or nil,
-        }
+        })
       end
     end
   end
@@ -436,11 +491,34 @@ local function exit_column_fullscreen(layout)
   return changed
 end
 
--- Once a reopen's list is done: order the columns, regroup the tabs, then go
--- back to the window that had focus. The delay lets the last window take its
+-- Shows each group's workspace on its monitor, then focuses the monitor that had
+-- focus, and the window that did if it is on one of those workspaces.
+local function show_layout(layout, monitor_name, address)
+  local shown = {}
+  for _, group in ipairs(layout) do
+    local monitor = connected_monitor(group.monitor)
+    if monitor then
+      o.workspaces.focus(group.workspace, monitor.name)()
+      shown[o.workspaces.workspace_id(monitor, group.workspace)] = true
+    end
+  end
+  if monitor_name and hl.get_monitor(monitor_name) then
+    hl.dispatch(hl.dsp.focus({ monitor = monitor_name }))
+  end
+  for _, window in ipairs(hl.get_windows()) do
+    if window.address == address and window.workspace and shown[window.workspace.id] then
+      hl.dispatch(hl.dsp.focus({ window = "address:" .. address }))
+    end
+  end
+end
+
+-- Once a reopen's list is done: order the columns, regroup the tabs, then show
+-- the listed workspaces. The delay lets the last window take its
 -- tile first.
 local function finish_reopen(layout, focused, opening)
   local address = focused and focused.address
+  local monitor = hl.get_active_monitor()
+  local monitor_name = monitor and monitor.name
   local tidied = exit_column_fullscreen(layout)
   on_done = function()
     hl.timer(function()
@@ -450,9 +528,7 @@ local function finish_reopen(layout, focused, opening)
         end
         tidied = regroup(group) or tidied
       end
-      if address then
-        hl.dispatch(hl.dsp.focus({ window = "address:" .. address }))
-      end
+      show_layout(layout, monitor_name, address)
       if #moved > 0 then
         notify("Moved back: " .. table.concat(moved, ", "))
       elseif tidied then

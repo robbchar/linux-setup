@@ -59,6 +59,14 @@ Add to this as you notice them while using it. These drive what gets built next.
   left-column windows out of fullscreen, and regroups Chrome and Claude. If one
   of an app's windows is in place, its others stay put. The console is skipped,
   since any terminal has its window class. Tile sizes aren't evened out.
+- **Super+Shift+R checks where tiles really are, and shows the login
+  workspaces** (2026-12-23). Super+Shift+arrow swaps windows, even across
+  monitors, and swapping with a tab group there breaks in Hyprland 0.57.2: the
+  group still reports its old workspace but its tile is on the other monitor,
+  so it can seem to disappear. The key now compares
+  each tile with its monitor and sends a stuck window through another workspace
+  and back. It finishes on the listed workspaces, even if you were on another
+  one. To move a window to the other monitor, use Super+Shift+Ctrl+arrow.
 - **iPhone messages through BlueFerry (2026-12-22)**, with its bar widget: it
   uses the phone over Bluetooth, so no Mac or Apple login, unlike BlueBubbles.
   Experimental, and it only has messages that arrive while connected. It isn't
