@@ -50,3 +50,18 @@ else
   run omarchy plugin enable "$plugin_id" --section right
   ok "added the BlueFerry bar widget"
 fi
+
+# --- Keep the iPhone's sound on the phone; otherwise its podcasts jump here from
+# the AirPods on reconnect. Needs the phone connected. A choice of "pc" is kept.
+# `blueferry audio` exits 1 while the phone is away but still prints the choice.
+audio_status="$(blueferry audio 2>/dev/null || true)"
+case "$audio_status" in
+  *"Remembered audio choice: phone."*) skip "iPhone sound already stays on the phone" ;;
+  *"Remembered audio choice: pc."*) skip "iPhone sound is set to play here; leaving it" ;;
+  *"Phone audio plays on "*)
+    run blueferry audio phone
+    ok "iPhone sound stays on the phone"
+    warn "this restarts WirePlumber; reconnect any Bluetooth speaker that drops"
+    ;;
+  *) skip "iPhone not connected; pair or connect it, then: bash install.sh --only blueferry" ;;
+esac

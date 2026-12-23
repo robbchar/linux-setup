@@ -73,6 +73,14 @@ Add to this as you notice them while using it. These drive what gets built next.
   in the Arch repos or the AUR, so `55-blueferry.sh` pins a release and its
   checksums; `omarchy update` won't upgrade it, and a new Python minor version
   (3.15) needs a newer release. Its package runs `bluetoothd` with `-E -P hfp`.
+- **iPhone sound stays on the phone (2026-12-23)**: once paired, the iPhone also
+  saw this computer as a Bluetooth speaker, and podcasts jumped here from the
+  AirPods when it came back into range. The step runs `blueferry audio phone`,
+  which BlueFerry remembers for that phone. The first run restarts WirePlumber,
+  which dropped the BlueAnt speaker until it was reconnected by hand. If the
+  phone opens the audio link itself, BlueFerry closes it only once per
+  connection, so a brief switch is still possible. Undo: `blueferry audio auto`,
+  but the step sets it again on its next run.
 - **News in the bar (2026-12-23)**, as a small plugin of our own, since no
   Omarchy news widget turned up. Outlets' RSS feeds supply the articles and
   Bluesky's trends (site-wide) sit at the bottom; neither needs a login. Links
