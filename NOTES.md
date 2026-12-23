@@ -59,12 +59,33 @@ Add to this as you notice them while using it. These drive what gets built next.
   left-column windows out of fullscreen, and regroups Chrome and Claude. If one
   of an app's windows is in place, its others stay put. The console is skipped,
   since any terminal has its window class. Tile sizes aren't evened out.
+- **Super+Shift+R checks where tiles really are, and shows the login
+  workspaces** (2026-12-23). Super+Shift+arrow swaps windows, even across
+  monitors, and swapping with a tab group there breaks in Hyprland 0.57.2: the
+  group still reports its old workspace but its tile is on the other monitor,
+  so it can seem to disappear. The key now compares
+  each tile with its monitor and sends a stuck window through another workspace
+  and back. It finishes on the listed workspaces, even if you were on another
+  one. To move a window to the other monitor, use Super+Shift+Ctrl+arrow.
 - **iPhone messages through BlueFerry (2026-12-22)**, with its bar widget: it
   uses the phone over Bluetooth, so no Mac or Apple login, unlike BlueBubbles.
   Experimental, and it only has messages that arrive while connected. It isn't
   in the Arch repos or the AUR, so `55-blueferry.sh` pins a release and its
   checksums; `omarchy update` won't upgrade it, and a new Python minor version
   (3.15) needs a newer release. Its package runs `bluetoothd` with `-E -P hfp`.
+- **News in the bar (2026-12-23)**, as a small plugin of our own, since no
+  Omarchy news widget turned up. Outlets' RSS feeds supply the articles and
+  Bluesky's trends (site-wide) sit at the bottom; neither needs a login. Links
+  from people you follow go on top, and are optional: `news.py --login` checks
+  an app password and keeps it in the keyring, never in the repo. Following
+  rather than Discover, because it's people already chosen, not an algorithm's
+  picks. The trends
+  endpoint is one Bluesky marks unspecced, so it may change; the outlets keep
+  working without it. Each outlet gets at most 3 of the 20 stories. The plugin
+  folder is linked whole by `56-news.sh`, because Omarchy refuses symlinks
+  inside a plugin. The running shell keeps its copy of the QML, so run
+  `omarchy restart shell` after editing it; `outlets.json` and `news.py` are
+  read on every fetch.
 - **Matrix rain as the screensaver** (2026-12-22). Omarchy picks a random
   effect and has no setting to pin one, so a bash function in
   `~/.config/bash/screensaver.sh` adds the flags. The idle service and the menu

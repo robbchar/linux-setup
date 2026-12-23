@@ -1,0 +1,16 @@
+[
+  {
+    "name": "The Guardian",
+    "url": "https://www.theguardian.com/us/rss",
+    "sections": ["us-news", "world", "environment", "business", "technology", "science", "society", "media", "commentisfree"]
+  },
+  { "name": "ProPublica", "url": "https://www.propublica.org/feeds/propublica/main" },
+  { "name": "Mother Jones", "url": "https://www.motherjones.com/feed/" },
+  { "name": "Democracy Now!", "url": "https://www.democracynow.org/democracynow.rss" },
+  { "name": "The Intercept", "url": "https://theintercept.com/feed/?rss" },
+  { "name": "Common Dreams", "url": "https://www.commondreams.org/feeds/feed.rss" },
+  { "name": "TPM", "url": "https://talkingpointsmemo.com/feed" },
+  { "name": "The Nation", "url": "https://www.thenation.com/feed/?post_type=article" },
+  { "name": "The American Prospect", "url": "https://prospect.org/feed/" },
+  { "name": "Vox", "url": "https://www.vox.com/rss/index.xml" }
+]
