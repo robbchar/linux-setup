@@ -31,7 +31,7 @@ wishlist and open questions. The old Ubuntu + Sway setup is at tag `ubuntu-sway`
 
 ```
 install.sh            runs the steps of each active layer in NN order; --dry-run, --only, --list
-lib/common.sh         helpers: run (dry-run aware), ok/skip/warn/die, is_omarchy, link_path, prune_links, append_once, write_root_file
+lib/common.sh         helpers: run (dry-run aware), ok/skip/warn/die, is_omarchy, link_path, prune_links, append_once, write_root_file, link_shell_plugin
 shared/               works on any Linux
   home/               mirrors ~; every file is symlinked to the same path under ~
   steps/NN-name.sh    dotfiles, ai-tools
@@ -111,7 +111,7 @@ Claude tooling lives in two repos:
 ```bash
 bash -n install.sh lib/*.sh shared/steps/*.sh omarchy/steps/*.sh shared/scripts/*.sh   # syntax
 shellcheck install.sh lib/*.sh shared/steps/*.sh omarchy/steps/*.sh shared/scripts/*.sh
-python3 -m unittest discover tests           # the news widget's fetcher
+python3 -m unittest discover tests           # our shell plugins
 bash install.sh --dry-run                    # what would change
 hyprctl reload && hyprctl configerrors       # after editing hypr/*.lua
 omarchy menu keybindings --print             # check the key list
