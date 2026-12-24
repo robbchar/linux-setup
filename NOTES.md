@@ -97,6 +97,20 @@ Add to this as you notice them while using it. These drive what gets built next.
   inside a plugin. The running shell keeps its copy of the QML, so run
   `omarchy restart shell` after editing it; `outlets.json` and `news.py` are
   read on every fetch.
+- **Caps Lock is ignored on the lock screen (2026-12-24)**, because Omarchy's
+  lock screen has no Caps Lock warning and no way to show the password. (The
+  boot and login prompts do: Tab.) A plugin of our own that draws nothing loads
+  a keymap where Caps Lock doesn't affect letters (Hyprland's `kb_file`) on
+  lock, and unloads it on unlock.
+  - Cloning the lock plugin to add a warning would have meant owning the lock
+    code.
+  - Turning the key off (`caps:none`) doesn't work: Hyprland keeps Caps Lock on
+    through a keymap change, so locking with it on left no way to turn it off.
+  - It's a bar widget because Omarchy tells only those, and whole bars, when
+    the session locks. If it's taken off the bar, the lock screen goes back to
+    Omarchy's behavior.
+  - The keymap is plain US; with any other layout the plugin does nothing.
+  - If the keymap ever stays loaded after unlocking, run `hyprctl reload`.
 - **Matrix rain as the screensaver** (2026-12-22). Omarchy picks a random
   effect and has no setting to pin one, so a bash function in
   `~/.config/bash/screensaver.sh` adds the flags. The idle service and the menu

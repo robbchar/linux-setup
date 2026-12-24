@@ -1,0 +1,17 @@
+// The US layout, except Caps Lock has no effect on letters.
+xkb_keymap {
+  xkb_keycodes { include "evdev+aliases(qwerty)" };
+  xkb_types {
+    include "complete"
+    // Lock has to be listed, or libxkbcommon capitalizes the letter itself.
+    override type "ALPHABETIC" {
+      modifiers = Shift + Lock;
+      map[Shift] = Level2;
+      map[Shift + Lock] = Level2;
+      level_name[Level1] = "Base";
+      level_name[Level2] = "Caps";
+    };
+  };
+  xkb_compat { include "complete" };
+  xkb_symbols { include "pc+us+inet(evdev)" };
+};

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "robbchar.lock-caps",
+  "name": "Lock Caps",
+  "version": "1.0.0",
+  "author": "robbchar",
+  "description": "Ignores Caps Lock while the screen is locked. Shows nothing on the bar.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Lock Caps",
+    "description": "Ignores Caps Lock while the screen is locked",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

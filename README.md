@@ -32,6 +32,7 @@ The old Ubuntu + Sway version of this repo is at the `ubuntu-sway` tag.
 | Login apps | Opens your apps on set monitors, workspaces and tiles at login; Super+Shift+R reopens closed ones and moves the rest back in place, and shows their workspaces | `omarchy/home/.config/hypr/autostart.lua` (list), `login-layout.lua` |
 | iPhone messages | BlueFerry over Bluetooth, with a bar widget; pair the phone by hand from the widget, then re-run the step so its sound doesn't move to this computer | `omarchy/steps/55-blueferry.sh`, `omarchy/wireplumber/` |
 | News | Headlines from chosen outlets, Bluesky trends and links from people you follow, in a bar widget; edit `outlets.json` to change outlets, and run `python3 ~/.config/omarchy/plugins/robbchar.news/news.py --login` by hand once for your Following feed | `omarchy/plugins/robbchar.news/`, `omarchy/steps/56-news.sh` |
+| Lock screen | Ignores Caps Lock while locked, since Omarchy's lock screen doesn't show it (US layout only) | `omarchy/plugins/robbchar.lock-caps/`, `omarchy/steps/57-lock-caps.sh` |
 | Apps | VS Code, TIDAL Hi-Fi, Linear (web app), Yarn (via corepack), tree, pv, progress, shellcheck | `omarchy/packages/`, `omarchy/steps/50-apps.sh` |
 
 Everything else is Omarchy's default: foot as the terminal, Chrome, Obsidian,

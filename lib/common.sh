@@ -59,6 +59,41 @@ link_path() {
   LINK_RESULT=linked
 }
 
+# link_shell_plugin ID LABEL
+# Links our Omarchy shell plugin ID and adds it to the right of the bar.
+# Sets PLUGIN_RESULT to "already" or "added".
+PLUGIN_RESULT=""
+# shellcheck disable=SC2034  # PLUGIN_RESULT is read by the callers
+link_shell_plugin() {
+  local id="$1" label="$2"
+  # The folder is linked whole: Omarchy refuses a plugin with symlinks inside
+  # it, which is what the dotfiles step would make.
+  link_path "$REPO_DIR/omarchy/plugins/$id" "$HOME/.config/omarchy/plugins/$id" \
+    "$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+  if [[ "$LINK_RESULT" == already ]]; then
+    skip "$label already linked"
+  else
+    run omarchy-shell shell rescanPlugins
+    # The shell scans in the background, and can't enable a plugin it hasn't found.
+    if [[ "$DRY_RUN" != 1 ]]; then
+      for _ in {1..20}; do
+        if omarchy plugin list | grep -qF "$id"; then break; fi
+        sleep 0.25
+      done
+    fi
+  fi
+
+  if jq -e --arg id "$id" '[.bar.layout[]?[]?.id] | index($id) != null' \
+    "$HOME/.config/omarchy/shell.json" >/dev/null 2>&1; then
+    skip "$label already on the bar"
+    PLUGIN_RESULT=already
+  else
+    run omarchy plugin enable "$id" --section right
+    ok "added $label to the bar"
+    PLUGIN_RESULT=added
+  fi
+}
+
 # prune_links TARGET_ROOT MAXDEPTH DIR...
 # Removes broken symlinks under each DIR that point into TARGET_ROOT, such as
 # links left behind when a file moves or leaves the repo.
