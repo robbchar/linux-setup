@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Notifies when system updates are pending; clicking the card runs omarchy update.
+# Run weekly by update-reminder.timer. Safe to run by hand: it changes nothing.
+set -euo pipefail
+
+# checkupdates exits 0 when updates are pending, 2 when there are none, 1 on failure.
+status=0
+pending="$(checkupdates --nocolor 2>/dev/null)" || status=$?
+case $status in
+  0) ;;
+  2) echo "No updates pending"; exit 0 ;;
+  *) echo "checkupdates failed (exit $status), probably offline" >&2; exit 1 ;;
+esac
+
+count="$(wc -l <<<"$pending")"
+if (( count == 1 )); then headline="1 update waiting"; else headline="$count updates waiting"; fi
+
+body="Run omarchy update at a stopping point, or click to start it now."
+kernel="$(pacman -Qqo "/usr/lib/modules/$(uname -r)/vmlinuz" 2>/dev/null || true)"
+if [[ -n "$kernel" ]] && grep -q "^$kernel " <<<"$pending"; then
+  body+=" Includes a new kernel, so plan a reboot after."
+fi
+
+printf '%s\n' "$pending"
+omarchy notification send -g $'' --sticky "$headline" "$body" \
+  --exec omarchy-launch-floating-terminal-with-presentation omarchy-update

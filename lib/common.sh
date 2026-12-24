@@ -32,26 +32,45 @@ run() {
 
 have() { command -v "$1" >/dev/null 2>&1; }
 
-# True when booted from the Ubuntu live USB rather than an installed system.
-# (Newer ISOs, or Ventoy, may not pass boot=casper, but the kernel still comes
-# from /casper/ and casper still mounts / as an overlay named /cow.)
-is_live_session() {
-  grep -qE 'boot=casper|/casper/' /proc/cmdline 2>/dev/null ||
-    [[ "$(findmnt -n -o SOURCE / 2>/dev/null)" == /cow ]]
+# True on Omarchy: the omarchy package and its CLI are installed.
+is_omarchy() { [[ -d /usr/share/omarchy ]] && have omarchy; }
+
+# link_path SRC DEST BACKUP_ROOT
+# Makes DEST a symlink to SRC (a file or a folder). Does nothing if it already is.
+# Anything else at DEST moves to BACKUP_ROOT first, under its path relative to ~.
+# Sets LINK_RESULT to "already" or "linked", for callers that count.
+LINK_RESULT=""
+# shellcheck disable=SC2034  # LINK_RESULT is read by the callers
+link_path() {
+  local src="$1" dest="$2" backup_root="$3" rel
+  rel="${dest#"$HOME"/}"
+  if [[ -L "$dest" && "$(readlink -f "$dest")" == "$(readlink -f "$src")" ]]; then
+    LINK_RESULT=already
+    return 0
+  fi
+  if [[ -e "$dest" || -L "$dest" ]]; then
+    run mkdir -p "$(dirname "$backup_root/$rel")"
+    run mv "$dest" "$backup_root/$rel"
+    warn "moved existing ~/$rel to $backup_root/"
+  fi
+  run mkdir -p "$(dirname "$dest")"
+  run ln -s "$src" "$dest"
+  ok "linked ~/$rel"
+  LINK_RESULT=linked
 }
 
-# True if an apt package is installed.
-# (These capture output instead of piping into `grep -q`: grep -q exits on the
-# first match, the writer gets SIGPIPE, and under pipefail the check fails.)
-pkg_installed() { [[ "$(dpkg-query -W -f='${Status}' "$1" 2>/dev/null)" == *'install ok installed'* ]]; }
-
-# True if apt can install the package on this release (after `apt-get update`).
-pkg_available() { [[ "$(apt-cache policy "$1" 2>/dev/null)" =~ Candidate:\ [^\(] ]]; }
-
-# True if an apt source enables the universe component (deb822 .sources or one-line .list).
-universe_enabled() {
-  grep -rqsE '^[[:space:]]*(Components:|deb[[:space:]]).*[[:space:]]universe([[:space:]]|$)' \
-    /etc/apt/sources.list /etc/apt/sources.list.d/
+# prune_links TARGET_ROOT MAXDEPTH DIR...
+# Removes broken symlinks under each DIR that point into TARGET_ROOT, such as
+# links left behind when a file moves or leaves the repo.
+prune_links() {
+  local root="$1" depth="$2" link
+  shift 2
+  while IFS= read -r -d '' link; do
+    [[ -e "$link" ]] && continue
+    [[ "$(readlink "$link")" == "$root"/* ]] || continue
+    run rm "$link"
+    ok "removed broken link ~/${link#"$HOME"/}"
+  done < <(find "$@" -maxdepth "$depth" -xdev -type l -print0 2>/dev/null)
 }
 
 # write_root_file DEST [MODE] < content

@@ -1,0 +1,11 @@
+[Unit]
+Description=Notify when system updates are pending
+# Retries cover a catch-up run at login that starts before the network is up.
+StartLimitIntervalSec=2h
+StartLimitBurst=6
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash %h/.local/bin/update-reminder
+Restart=on-failure
+RestartSec=10min

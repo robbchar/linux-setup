@@ -1,0 +1,17 @@
+{
+  "title": "News",
+  "following": "From people you follow",
+  "latest": "Latest from your outlets",
+  "trending": "Trending on Bluesky",
+  "refresh": "Refresh",
+  "loading": "Loading…",
+  "empty": "No recent stories",
+  "error": "Couldn't load the news",
+  "failed": "Couldn't reach: %1",
+  "tooltip.none": "News",
+  "tooltip.new": { "one": "%1 new story", "other": "%1 new stories" },
+  "age.now": "now",
+  "age.minutes": "%1m",
+  "age.hours": "%1h",
+  "age.days": "%1d"
+}
