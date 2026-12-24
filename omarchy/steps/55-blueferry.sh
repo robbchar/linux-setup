@@ -51,17 +51,20 @@ else
   ok "added the BlueFerry bar widget"
 fi
 
-# --- Keep the iPhone's sound on the phone; otherwise its podcasts jump here from
-# the AirPods on reconnect. Needs the phone connected. A choice of "pc" is kept.
-# `blueferry audio` exits 1 while the phone is away but still prints the choice.
-audio_status="$(blueferry audio 2>/dev/null || true)"
-case "$audio_status" in
-  *"Remembered audio choice: phone."*) skip "iPhone sound already stays on the phone" ;;
-  *"Remembered audio choice: pc."*) skip "iPhone sound is set to play here; leaving it" ;;
-  *"Phone audio plays on "*)
-    run blueferry audio phone
-    ok "iPhone sound stays on the phone"
-    warn "this restarts WirePlumber; reconnect any Bluetooth speaker that drops"
-    ;;
-  *) skip "iPhone not connected; pair or connect it, then: bash install.sh --only blueferry" ;;
-esac
+# --- Stop acting as a Bluetooth speaker; otherwise the iPhone's podcasts jump here
+# from the AirPods on reconnect. Only once the phone is paired, as pairing may need
+# the speaker role; that's also why this isn't in home/.
+if ! jq -e .verified_iphone_setup "$HOME/.config/blueferry/settings.json" >/dev/null 2>&1; then
+  skip "no iPhone paired yet; pair it, then: bash install.sh --only blueferry"
+else
+  link_path "$REPO_DIR/omarchy/wireplumber/no-bluetooth-speaker.conf" \
+    "$HOME/.config/wireplumber/wireplumber.conf.d/no-bluetooth-speaker.conf" \
+    "$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+  if [[ "$LINK_RESULT" == already ]]; then
+    skip "Bluetooth speaker role already off"
+  else
+    run systemctl --user restart wireplumber
+    ok "turned off the Bluetooth speaker role"
+    warn "WirePlumber restarted; reconnect any Bluetooth speaker that dropped"
+  fi
+fi

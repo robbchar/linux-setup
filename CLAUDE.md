@@ -41,6 +41,7 @@ omarchy/              only what differs from Omarchy's defaults (runs only on Om
   packages/pacman.txt Arch packages Omarchy doesn't install
   packages/aur.txt    AUR packages
   plugins/            our own Omarchy shell plugins, each folder linked whole by its step
+  wireplumber/        audio config that a step links only when it applies
   steps/NN-name.sh    packages, apps, settings
 ```
 
