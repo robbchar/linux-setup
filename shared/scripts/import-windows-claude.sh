@@ -2,7 +2,7 @@
 # Copy the private half of the Windows Claude Code setup into ~/.claude.
 #
 # The shareable half (CLAUDE.md, agents, commands, skills, hooks, settings) is
-# tracked in home/.claude/. This script handles what must never enter this
+# tracked in the ai-tools repo. This script handles what must never enter a
 # public repo: the "you" and "linear-issues" skills, per-project memories, and
 # the Context7 MCP server with its API key.
 #

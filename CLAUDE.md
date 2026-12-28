@@ -7,10 +7,24 @@ Context for Claude sessions working in this repo.
 Robb's desktop as code, on top of [Omarchy](https://omarchy.org/) (Arch +
 Hyprland). Omarchy provides the desktop, bar, launcher, notifications, themes,
 fonts and most apps. This repo is a thin personal layer over its defaults:
-shell and git config, Claude/agent config, a few extra packages, and the
-handful of settings that differ. `install.sh` takes a fresh Omarchy install to
+shell and git config, a few extra packages, and the handful of settings that
+differ. `install.sh` takes a fresh Omarchy install to
 the full setup. Read `README.md` for layout and `NOTES.md` for decisions, the
 wishlist and open questions. The old Ubuntu + Sway setup is at tag `ubuntu-sway`.
+
+## What doesn't belong here
+
+**No AI tool config.** Everything that configures or extends Claude Code, Codex
+or another agent lives in **ai-tools** (`~/Projects/ai-tools`): the global
+`AGENTS.md`, `settings.json`, agents, commands, skills, hooks, mods and
+statuslines. The ai-tools step here only clones that repo and runs its
+`install.sh`. To change any of it, edit it there.
+
+**Which repo?** If the file would still matter with no AI tool installed, it goes
+here. If it would still matter on another OS running Claude Code or Codex, it
+goes in ai-tools. Installing and launching the Claude desktop app is desktop
+setup, so its flags, autostart and window placement stay here, and so do the
+`wt` and `dev` shell functions, though the `wt.py` they call is in ai-tools.
 
 ## Who you're working with
 
@@ -53,15 +67,6 @@ Omarchy itself:
   `~/.config` holds the user overrides it seeds, loaded after its defaults.
 - `omarchy commands` lists its CLI; `omarchy <group> --help` for one group.
 - The `omarchy` skill covers customizing it.
-
-Claude tooling lives in two repos:
-- **ai-tools** (`~/Projects/ai-tools`, its own repo) owns the agents, skills,
-  hooks and mods. The ai-tools step links them into `~/.claude` and `~/.codex`.
-  Change them there, not here.
-- **This repo** holds the personal parts: the global rules
-  (`shared/home/.agents/AGENTS.md`, which Omarchy links to `~/.claude/CLAUDE.md`
-  for every agent), `settings.json`, commands, the skills that aren't in
-  ai-tools, and the statusline and logging hooks.
 
 ## Rules
 
