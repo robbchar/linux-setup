@@ -138,12 +138,12 @@ Add to this as you notice them while using it. These drive what gets built next.
 - **Global agent rules in `~/.agents/AGENTS.md`.** Omarchy links
   `~/.claude/CLAUDE.md` (and the other agents' equivalents) to it, so one
   file covers every agent.
-- **ai-tools owns the Claude tooling.** Agents, skills, the approval hook and
-  the mods live in github.com/robbchar/ai-tools; the ai-tools step clones it
-  to `~/Projects/ai-tools` and links them in. This repo keeps the personal
-  parts: AGENTS.md, settings.json, commands, its own skills, statusline and
-  logging hooks. term-here isn't linked: it only launches Windows terminals.
-- **herdr's SessionStart hook is in our settings.json**, copied from the
+- **ai-tools owns all AI config** (2026-12-28). AGENTS.md, settings.json,
+  agents, commands, skills, hooks, mods and statuslines live in
+  github.com/robbchar/ai-tools; the ai-tools step clones it to
+  `~/Projects/ai-tools` and runs its `install.sh`. Before this, the personal
+  half lived here, which made it unclear where a file belonged.
+- **herdr's SessionStart hook is in ai-tools' settings.json**, copied from the
   settings.json Omarchy/herdr created, so herdr's agent state keeps working.
 - **Projects live in `~/Projects`** (wt.py, `additionalDirectories`, and the
   Windows import scripts all use it).
@@ -172,9 +172,9 @@ Add to this as you notice them while using it. These drive what gets built next.
   instead of Win32 OpenProcess, and the roster's `procStart` must match the
   process start time there, so a recycled pid doesn't count as a live session.
   They coexist with Omarchy's own `ga`/`gd` worktree functions.
-- **Claude Code config is split public/private.** Shareable parts live in the
-  repo. The `you` and `linear-issues` skills (personal and client details),
-  project memories, and the Context7 key never enter this public repo:
+- **Claude Code config is split public/private.** Shareable parts live in
+  ai-tools. The `you` and `linear-issues` skills (personal and client details),
+  project memories, and the Context7 key never enter a public repo:
   `shared/scripts/import-windows-claude.sh` copies them from the Windows drive.
   Memories map `C:\Users\Admin\Projects\<name>` to `~/Projects/<name>`.
   Dropped from settings: Windows-path permissions, the `term-here` plugin dir.

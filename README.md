@@ -2,9 +2,13 @@
 
 My personal layer on top of [Omarchy](https://omarchy.org/) (Arch + Hyprland).
 Omarchy brings the desktop, bar, launcher, notifications, themes and most
-apps; this repo adds my shell and git config, my Claude setup, a few extra
-packages, and the settings where I differ from Omarchy's defaults. One script
-takes a fresh Omarchy install to my setup.
+apps; this repo adds my shell and git config, a few extra packages, and the
+settings where I differ from Omarchy's defaults. One script takes a fresh
+Omarchy install to my setup.
+
+My AI tool config (Claude Code, Codex) is not here. It's in
+[ai-tools](https://github.com/robbchar/ai-tools), which the installer clones
+and links.
 
 ```bash
 bash install.sh --dry-run   # see what it would change
@@ -21,9 +25,7 @@ The old Ubuntu + Sway version of this repo is at the `ubuntu-sway` tag.
 |---|---|---|
 | Shell | My aliases, functions, 1M-line shared history, `wt`/`dev` worktree tools, layered on Omarchy's bash | `shared/home/.config/bash/` |
 | Git | Global config and ignores (rebase autostash, rerere, histogram diffs, `git bd`) | `shared/home/.config/git/` |
-| Agent rules | Instructions for every coding agent (Omarchy links this into Claude, Codex, ...) | `shared/home/.agents/AGENTS.md` |
-| Claude Code | settings.json, commands, skills, statusline, logging hooks | `shared/home/.claude/` |
-| ai-tools | Agents, review skills, the approval hook, the seasonal-theme mod, linked from my ai-tools repo | `shared/steps/40-ai-tools.sh` |
+| AI tools | Clones my ai-tools repo and runs its installer | `shared/steps/40-ai-tools.sh` |
 | Mouse | Slower pointer (`sensitivity = -0.3`) | `omarchy/home/.config/hypr/input.lua` |
 | Bar clock | 12-hour with AM/PM | `omarchy/steps/60-settings.sh` |
 | Screensaver | Matrix rain, sized to fill both monitors; locks after 15 idle minutes | `omarchy/home/.config/bash/screensaver.sh`, `omarchy/steps/65-screensaver.sh`, `60-settings.sh` |
@@ -57,9 +59,8 @@ starship, the editor (`omarchy default editor`).
 - **Omarchy settings** that live in files Omarchy manages (like the bar's
   `shell.json`) are set with Omarchy's own commands in
   `omarchy/steps/60-settings.sh`, rather than by owning the whole file.
-- **ai-tools** (`~/Projects/ai-tools`) is cloned once if missing, then its
-  agents, skills and hook are linked into `~/.claude`, and its Codex wrappers
-  into `~/.codex/skills`. Edit them in that repo.
+- **ai-tools** (`~/Projects/ai-tools`) is cloned once if missing, then its own
+  `install.sh` links all AI config into place. Edit that config in that repo.
 - **Bash**: Omarchy's `~/.bashrc` stays as it is, plus two added lines: one at
   the end that loads `~/.config/bash/init.sh`, and one above its interactive
   check that loads the screensaver setting. Put machine-specific or secret
