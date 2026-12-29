@@ -162,6 +162,9 @@ Add to this as you notice them while using it. These drive what gets built next.
   Python versions come from uv, which reads `.python-version` itself. Not fnm.
 - **Cloud CLIs from Arch's repo:** `aws-cli-v2` and `google-cloud-cli`, for
   infrastructure.
+- **Firebase CLI from mise** (`firebase`, pinned to 16.x): Firebase's standalone
+  binary, no sudo. `npm install -g` would write to `/usr` or tie it to one Node
+  version. Its Firestore emulator needs Java, which isn't installed.
 - **Apps:** VS Code through Omarchy's curated installer; TIDAL Hi-Fi from the
   AUR (`tidal-hifi-bin`, for High/Max quality); Discord as Omarchy's web app,
   and Linear as one the apps step installs. No Flatpak.

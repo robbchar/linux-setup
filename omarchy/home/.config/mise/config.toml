@@ -9,3 +9,5 @@ idiomatic_version_file_enable_tools = ["node"]
 [tools]
 # infrastructure's state was written by 1.17; Arch ships an older release.
 terraform = "1.17"
+# Firebase's standalone binary, so it doesn't depend on the active Node.
+firebase = "16"
