@@ -27,6 +27,7 @@ The old Ubuntu + Sway version of this repo is at the `ubuntu-sway` tag.
 | Git | Global config and ignores (rebase autostash, rerere, histogram diffs, `git bd`) | `shared/home/.config/git/` |
 | AI tools | Clones my ai-tools repo and runs its installer | `shared/steps/40-ai-tools.sh` |
 | Mouse | Slower pointer (`sensitivity = -0.3`) | `omarchy/home/.config/hypr/input.lua` |
+| Terminal | In foot, selecting text copies it and right-click pastes (Alt+right-click extends a selection) | `omarchy/home/.config/foot/linux-setup.ini`, `omarchy/steps/62-foot.sh` |
 | Bar clock | 12-hour with AM/PM | `omarchy/steps/60-settings.sh` |
 | Screensaver | Matrix rain, sized to fill both monitors; locks after 15 idle minutes | `omarchy/home/.config/bash/screensaver.sh`, `omarchy/steps/65-screensaver.sh`, `60-settings.sh` |
 | Update reminder | Fridays 4pm, a notification when updates are pending; click it to run `omarchy update` | `omarchy/home/.config/systemd/user/`, `omarchy/home/.local/bin/update-reminder`, `omarchy/steps/70-timers.sh` |
@@ -61,6 +62,8 @@ starship, the editor (`omarchy default editor`).
   `omarchy/steps/60-settings.sh`, rather than by owning the whole file.
 - **ai-tools** (`~/Projects/ai-tools`) is cloned once if missing, then its own
   `install.sh` links all AI config into place. Edit that config in that repo.
+- **foot**: Omarchy's `~/.config/foot/foot.ini` stays as it is, plus an added
+  `[main]` include at the end that loads our `linux-setup.ini`.
 - **Bash**: Omarchy's `~/.bashrc` stays as it is, plus two added lines: one at
   the end that loads `~/.config/bash/init.sh`, and one above its interactive
   check that loads the screensaver setting. Put machine-specific or secret
