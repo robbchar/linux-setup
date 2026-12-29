@@ -133,6 +133,12 @@ Add to this as you notice them while using it. These drive what gets built next.
   (Super+Alt+Tab, Super+Ctrl+Left/Right) still work too.
 - **foot as the terminal**, Omarchy's default, instead of kitty. That loses
   kitty's Ctrl+C copy-or-interrupt; copy and paste are Ctrl+Shift+C/V.
+- **Selecting copies and right-click pastes in foot** (2026-12-28), as on other
+  computers. Every selection replaces the clipboard; Super+Ctrl+V has the
+  history. foot has no "copy on Enter only if text is selected", so that wasn't
+  an option. The settings are in our own `linux-setup.ini`, included from
+  `foot.ini`, because Omarchy's font and text-size commands edit `foot.ini`.
+  `omarchy refresh` of `foot.ini` drops the include; `--only foot` adds it back.
 - **Omarchy's starship.toml and EDITOR.** env.sh only sets EDITOR when
   nothing has, so `omarchy default editor` picks it.
 - **Global agent rules in `~/.agents/AGENTS.md`.** Omarchy links
@@ -181,8 +187,8 @@ Add to this as you notice them while using it. These drive what gets built next.
   Code-tab session presets come over with `shared/scripts/import-windows-presets.sh`,
   run with Claude Desktop quit (it rewrites that file while open).
   The 2026-12-21 move from WSL used a stage.sh handoff folder instead
-  (`~/omarchy-handoff`). Newer rules and hooks in it were ported into this
-  repo, not untarred over `~`. Memory was copied one way: the Windows copy is
+  (`~/omarchy-handoff`). Newer rules and hooks in it were ported (now in
+  ai-tools), not untarred over `~`. Memory was copied one way: the Windows copy is
   a frozen backup, with no shared symlink.
 - **The Windows drive mounts read/write at `/mnt/windows`** (2026-12-21), so
   Obsidian on both systems opens the same vaults in place, and TimeKeeper's
@@ -242,13 +248,15 @@ Kept for the record; none of this applies on Omarchy.
 
 ## Open questions / ideas
 
-- Timekeeper app: needs a Linux build target.
+- Pasted text in the terminal sometimes shows `^[[200~` and `^[[201~`. Those are
+  bracketed-paste markers: a program turned the mode on and the one reading the
+  paste doesn't handle it. Not yet known which program; note it next time.
 - Keyboard hints for clicking in GUI apps (links in Claude Desktop):
   wl-kbptr or warpd, now under Hyprland.
 - Claude Desktop's Quick Entry hotkey needs the GlobalShortcuts portal. Sway's
   portal lacked it; Hyprland's portal has it, so try it again.
-- term-here mod: needs a Linux launcher (foot, or `xdg-terminal-exec`) in
-  ai-tools before it's worth linking.
+- term-here mod: has a Linux launcher now, but ai-tools' settings.json doesn't
+  load it. Decide whether to.
 - seasonal-theme shows a `WSL`/`WIN` badge; check what it shows on native Linux.
 - `settings.json`'s `autoMode.environment` describes the
   sarahs-old-photos-uploader repo but sits in the global settings; it probably
